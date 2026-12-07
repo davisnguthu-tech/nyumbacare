@@ -54,7 +54,15 @@ Supports environmental reporting and water consumption monitoring within residen
 
 Encourages responsible resource use through sustainability reporting and environmental monitoring.
 
-## 5. Key Features
+## 5. Project Documentation
+
+The NyumbaCare Product Requirements Document (PRD) describes the project's vision, objectives, target users, functional requirements, non-functional requirements, business rules, system architecture, workflows and acceptance criteria.
+
+**Project Requirements Document:**
+
+[View NyumbaCare Product Requirements Document (PDF)](docs/NyumbaCare_Product_Requirements_Document.pdf)
+
+## 6. Key Features
 
 ### Authentication and User Management
 
@@ -122,7 +130,7 @@ Encourages responsible resource use through sustainability reporting and environ
 - Resident statistics.
 - Maintenance information.
 
-## 6. User Roles
+## 7. User Roles
 
 The application implements role-based access control with four main roles:
 
@@ -135,7 +143,7 @@ The application implements role-based access control with four main roles:
 
 Access to application features is controlled according to the authenticated user's role.
 
-## 7. Demonstration Estate
+## 8. Demonstration Estate
 
 NyumbaCare uses a fictional residential estate called **Mwangaza Court**.
 
@@ -156,7 +164,7 @@ The estate contains three residential blocks:
 
 The demonstration records are fictional and do not represent actual residents or property ownership information.
 
-## 8. Technology Stack
+## 9. Technology Stack
 
 ### Frontend
 
@@ -189,8 +197,9 @@ The demonstration records are fictional and do not represent actual residents or
 - Postman
 - Vercel
 - Render
+- Neon
 
-## 9. System Architecture
+## 10. System Architecture
 
 NyumbaCare follows a client-server architecture.
 
@@ -216,7 +225,19 @@ Prisma ORM
 PostgreSQL Database
 ```
 
-## 10. Project Structure
+### Architecture Components
+
+| Component      | Responsibility                                   |
+| -------------- | ------------------------------------------------ |
+| React Frontend | User interface and application interactions      |
+| NestJS Backend | API endpoints, authentication and business logic |
+| Prisma ORM     | Database access and data management              |
+| PostgreSQL     | Persistent relational data storage               |
+| Vercel         | Frontend hosting                                 |
+| Render         | Backend hosting                                  |
+| Neon           | Managed PostgreSQL database hosting              |
+
+## 11. Project Structure
 
 The project is organised into separate frontend and backend applications.
 
@@ -254,13 +275,21 @@ nyumbacare/
 |
 |-- docs/
 |   |-- screenshots/
+|   |   |-- login.png
+|   |   |-- dashboard.png
+|   |   |-- buildings-units.png
+|   |   |-- residents.png
+|   |   |-- maintenance.png
+|   |   |-- bookings.png
+|   |
+|   |-- NyumbaCare_Product_Requirements_Document.pdf
 |
 |-- README.md
 |-- DEPLOYMENT.md
 |-- .gitignore
 ```
 
-## 11. Live Application
+## 12. Live Application and Repository
 
 NyumbaCare is deployed and publicly accessible.
 
@@ -274,9 +303,17 @@ The frontend communicates with the deployed backend API.
 
 The backend uses a Neon PostgreSQL database.
 
-**Note:** The backend root URL provides a basic API response. The main user interface is accessed through the frontend URL.
+**Database Platform:** Neon PostgreSQL
 
-## 12. Screenshots
+**Database Project Dashboard:**
+
+[Open NyumbaCare Neon Database Project](https://console.neon.tech/app/projects/nameless-frost-40245599/branches/br-rough-thunder-bglztu9l)
+
+**Note:** The Neon dashboard is access-controlled. Database credentials and connection strings are not included in this repository.
+
+The backend root URL provides a basic API response. The main user interface is accessed through the frontend URL.
+
+## 13. Screenshots
 
 The following screenshots demonstrate the main application interfaces.
 
@@ -304,7 +341,7 @@ The following screenshots demonstrate the main application interfaces.
 
 ![NyumbaCare Bookings](docs/screenshots/bookings.png)
 
-## 13. Local Installation and Setup
+## 14. Local Installation and Setup
 
 Follow the instructions below to run NyumbaCare locally.
 
@@ -388,7 +425,7 @@ cd client
 npm install
 ```
 
-Create a `.env` file inside the `client` directory:
+Create an `.env` file inside the `client` directory:
 
 ```env
 VITE_API_URL="http://localhost:3000"
@@ -408,39 +445,58 @@ http://localhost:5173
 
 Open the URL in your browser to access NyumbaCare.
 
-## 14. Testing
+## 15. Testing and Quality Assurance
 
-Testing was conducted to verify application functionality, backend business logic and application reliability.
+Testing was conducted to verify application functionality, backend business logic, access control, data integrity and overall application reliability.
 
-The backend includes unit and end-to-end tests.
+The backend includes unit tests and end-to-end (E2E) tests covering important application modules and business workflows.
 
-### Run Backend Unit Tests
+### 15.1 Unit and End-to-End Testing
 
-From the `api` directory:
+The testing process covers:
+
+- Authentication and JWT validation.
+- Role-based access control and permissions.
+- Resident management.
+- Building and residential unit management.
+- Property ownership and occupancy assignments.
+- Maintenance request workflows.
+- Technician work order assignment and completion.
+- Facility booking validation and conflict prevention.
+- Announcement management.
+- Environmental reporting.
+- Sustainability reporting.
+- Dashboard statistics and service logic.
+
+### 15.2 Running the Tests
+
+From the `api` directory, run:
+
+**Backend Test Suite**
 
 ```bash
 npm test
 ```
 
-### Run End-to-End Tests
+**End-to-End Tests**
 
 ```bash
 npm run test:e2e
 ```
 
-### Check TypeScript Compilation
+**TypeScript Compilation**
 
 ```bash
 npx tsc --noEmit
 ```
 
-### Build the Backend
+**Backend Production Build**
 
 ```bash
 npm run build
 ```
 
-### Build the Frontend
+**Frontend Production Build**
 
 From the `client` directory:
 
@@ -448,21 +504,34 @@ From the `client` directory:
 npm run build
 ```
 
-### Latest Backend Test Results
+### 15.3 Latest Automated Test Results
 
-| Test Metric        | Result |
-| ------------------ | -----: |
-| Test Suites Passed |     28 |
-| Total Test Suites  |     28 |
-| Tests Passed       |    210 |
-| Total Tests        |    210 |
-| Snapshots          |      0 |
+The latest backend automated test execution produced the following results:
 
-**Result: All 210 backend tests passed across 28 test suites.**
+| Test Metric        |         Result |
+| ------------------ | -------------: |
+| Test Suites Passed |             28 |
+| Total Test Suites  |             28 |
+| Tests Passed       |            210 |
+| Total Tests        |            210 |
+| Failed Tests       |              0 |
+| Snapshots          |              0 |
+| Execution Time     | 11.671 seconds |
 
-The TypeScript compilation check completed without errors, and the frontend production build completed successfully.
+**Test Outcome: SUCCESSFUL**
 
-## 15. Security Considerations
+All 210 backend tests passed across 28 test suites.
+
+Additional verification:
+
+- TypeScript compilation completed without errors.
+- Backend production build completed successfully.
+- Frontend production build completed successfully.
+- Live application login and dashboard functionality were verified.
+
+These results demonstrate that the implemented backend functionality and tested business workflows are operating as expected at the time of testing.
+
+## 16. Security Considerations
 
 The application incorporates several security measures:
 
@@ -476,7 +545,7 @@ The application incorporates several security measures:
 
 Sensitive credentials and environment files should never be committed to the public repository.
 
-## 16. Future Improvements
+## 17. Future Improvements
 
 Potential future enhancements include:
 
@@ -487,8 +556,10 @@ Potential future enhancements include:
 - Mobile application support.
 - Integration with utility monitoring systems.
 - More detailed financial and estate management reports.
+- Multi-estate management capabilities.
+- Predictive maintenance analytics.
 
-## 17. Project Impact
+## 18. Project Impact
 
 NyumbaCare demonstrates how digital technology can improve the management of affordable residential housing estates.
 
@@ -496,7 +567,9 @@ By bringing estate operations into one platform, the system aims to improve admi
 
 The project also demonstrates the practical application of full-stack web development technologies to a real-world housing management challenge in the Kenyan context.
 
-## 18. Author
+Through its focus on housing administration, resident services and sustainability, NyumbaCare contributes to the broader objectives of creating more efficient and sustainable residential communities.
+
+## 19. Author
 
 **Davis Munene Nguthu**
 
