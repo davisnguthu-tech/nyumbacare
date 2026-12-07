@@ -35,3 +35,18 @@ desktop.ini
 # Temporary files
 *.tmp
 *.temp
+# AI tool reference files
+**/.claude/
+**/.cursor/
+**/.devin/
+
+# TypeScript build information
+*.tsbuildinfo
+# AI coding assistant files
+.agents/
+.claude/
+.cursor/
+.devin/
+
+# AI assistant instruction files
+AGENTS.md
