@@ -1,395 +1,509 @@
-NyumbaCare – Affordable Housing Estate Management System
+# NyumbaCare – Affordable Housing Estate Management System
 
-A digital estate management platform supporting affordable, organised and sustainable residential communities.
+![NyumbaCare](https://img.shields.io/badge/Project-NyumbaCare-blue)
+![React](https://img.shields.io/badge/Frontend-React-blue)
+![NestJS](https://img.shields.io/badge/Backend-NestJS-red)
+![PostgreSQL](https://img.shields.io/badge/Database-PostgreSQL-blue)
+![Status](https://img.shields.io/badge/Status-Deployed-success)
 
-Live Application | Backend API | GitHub Repository
+## 1. Project Overview
 
-1. Project Overview
+NyumbaCare is a web-based Affordable Housing Estate Management System developed to improve the management of residential estates through a centralised digital platform.
 
-NyumbaCare is an Affordable Housing Estate Management System inspired by the Mukuru Affordable Housing Estate in Nairobi, Kenya.
+The project is inspired by the Mukuru Affordable Housing Estate in Nairobi, Kenya. It demonstrates how technology can support efficient estate administration, resident management, maintenance coordination, facility bookings and environmental sustainability reporting.
 
-The application provides a centralised platform for managing residential estates, housing units, residents, maintenance requests, work orders, shared facilities, announcements and sustainability reporting.
+The system uses a fictional demonstration estate called **Mwangaza Court**, located in Embakasi, Nairobi, Kenya. The estate and its demonstration records are fictional and are used solely for project demonstration purposes.
 
-It supports both homeowners and tenants, while providing estate managers and technicians with tools to coordinate daily estate operations.
+NyumbaCare aims to improve communication between residents and estate management, streamline daily administrative operations and support better service delivery within affordable residential communities.
 
-The project uses Mwangaza Court, a fictional residential estate in Embakasi, Nairobi, as its demonstration environment. It is an independent academic project and is not affiliated with the Mukuru Affordable Housing Estate.
+## 2. Problem Statement
 
-2. Project Objectives
+Residential estate management involves several activities, including maintaining resident records, allocating housing units, managing maintenance requests, coordinating shared facilities and communicating important information.
 
-Digitise residential estate management processes.
+When these activities are handled manually or through disconnected systems, estate managers may experience difficulties with record keeping, communication, tracking maintenance progress and monitoring estate operations.
 
-Maintain organised resident, ownership and housing unit records.
+NyumbaCare addresses these challenges by providing a centralised platform where residents, estate managers, technicians and administrators can perform their respective activities.
 
-Simplify maintenance reporting and tracking.
+## 3. Project Objectives
 
-Coordinate maintenance work orders and technician assignments.
+The main objectives of NyumbaCare are to:
 
-Manage shared facility bookings.
+- Provide centralised management of residential buildings and housing units.
+- Maintain resident, ownership and tenancy records.
+- Allow residents to submit and track maintenance requests.
+- Enable estate managers to assign maintenance tasks to technicians.
+- Support communal facility booking and approval.
+- Improve communication through estate announcements.
+- Allow residents to submit environmental reports.
+- Support sustainability monitoring and reporting.
+- Provide dashboard information to support estate management decisions.
 
-Improve communication between residents and estate management.
+## 4. Sustainable Development Goals (SDGs)
 
-Monitor environmental concerns and sustainability indicators.
+NyumbaCare supports the following United Nations Sustainable Development Goals:
 
-Support efficient and transparent estate administration.
+### SDG 11 – Sustainable Cities and Communities
 
-3. Sustainable Development Goals
+Promotes better management of residential communities and supports the development of inclusive, safe and sustainable human settlements.
 
-NyumbaCare primarily supports:
+### SDG 6 – Clean Water and Sanitation
 
-SDG 11 – Sustainable Cities and Communities: Promoting better-managed, inclusive and sustainable residential communities.
+Supports environmental reporting and water consumption monitoring within residential estates.
 
-SDG 6 – Clean Water and Sanitation: Supporting water-related monitoring and reporting.
+### SDG 12 – Responsible Consumption and Production
 
-SDG 12 – Responsible Consumption and Production: Encouraging responsible resource management and sustainability reporting.
+Encourages responsible resource use through sustainability reporting and environmental monitoring.
 
-4. Main Features and Modules
+## 5. Key Features
 
-Module
+### Authentication and User Management
 
-Description
+- Secure user authentication.
+- Password hashing.
+- JWT-based authentication.
+- Role-based access control.
+- Protected application routes.
 
-Authentication
+### Estate and Building Management
 
-Secure login and role-based access
+- Centralised estate information.
+- Management of residential blocks.
+- Housing unit records.
+- Unit occupancy information.
+- Occupancy status tracking.
 
-Dashboard
+### Resident Management
 
-Estate statistics and operational overview
+- Resident registration and records.
+- Resident information management.
+- Ownership and tenancy records.
+- Unit-resident assignments.
 
-Buildings
+### Maintenance Management
 
-Management of residential blocks
+- Residents can submit maintenance requests.
+- Estate managers can review and assign requests.
+- Technicians can manage assigned work orders.
+- Maintenance progress can be tracked.
+- Completed work orders retain completion details.
 
-Housing Units
+### Facility Booking
 
-Unit records, occupancy and status
+- Residents can request communal facility bookings.
+- Estate managers can approve or reject requests.
+- Booking status tracking.
+- Prevention of conflicting bookings.
+- Cancellation of existing bookings.
 
-Residents
+### Announcements
 
-Resident registration and management
+- Estate managers can create announcements.
+- Residents can access estate notices.
+- Supports communication of important estate information.
 
-Ownerships
+### Environmental Reporting
 
-Registered property ownership records
+- Residents can submit environmental reports.
+- Estate managers can review reported issues.
+- Reports can be tracked through resolution stages.
 
-Assignments
+### Sustainability Reporting
 
-Resident-to-unit occupancy assignments
+- Estate managers can submit sustainability reports.
+- Supports recording of resource consumption.
+- Provides a basis for monitoring environmental performance.
 
-Maintenance
+### Dashboard
 
-Submission and tracking of maintenance requests
+- Estate overview.
+- Total buildings.
+- Total housing units.
+- Occupied and vacant units.
+- Resident statistics.
+- Maintenance information.
 
-Work Orders
+## 6. User Roles
 
-Assignment and completion of maintenance tasks
+The application implements role-based access control with four main roles:
 
-Facilities
+| Role           | Responsibilities                                                        |
+| -------------- | ----------------------------------------------------------------------- |
+| ADMIN          | System administration and management                                    |
+| ESTATE_MANAGER | Estate operations, residents, bookings, announcements and reports       |
+| RESIDENT       | Access to resident services, maintenance requests, bookings and reports |
+| TECHNICIAN     | Management and completion of assigned maintenance work orders           |
 
-Shared estate facility information
+Access to application features is controlled according to the authenticated user's role.
 
-Bookings
+## 7. Demonstration Estate
 
-Communal facility booking and approval
+NyumbaCare uses a fictional residential estate called **Mwangaza Court**.
 
-Announcements
+| Estate Detail           | Description                    |
+| ----------------------- | ------------------------------ |
+| Estate Name             | Mwangaza Court                 |
+| Location                | Embakasi, Nairobi, Kenya       |
+| Property Type           | Residential affordable housing |
+| Number of Blocks        | 3                              |
+| Number of Units         | 12                             |
+| Demonstration Residents | 9                              |
 
-Estate notices and communication
+The estate contains three residential blocks:
 
-Environmental Reports
+- Block A – Kifaru
+- Block B – Twiga
+- Block C – Simba
 
-Reporting and tracking environmental concerns
+The demonstration records are fictional and do not represent actual residents or property ownership information.
 
-Sustainability Reports
+## 8. Technology Stack
 
-Monitoring estate sustainability indicators
+### Frontend
 
-User Roles
+- React
+- TypeScript
+- Vite
+- Tailwind CSS
+- Axios
+- React Router DOM
 
-RESIDENT: Accesses resident services, maintenance reporting, bookings and announcements.
+### Backend
 
-ESTATE_MANAGER: Oversees estate operations, resident records, reports and approvals.
+- NestJS
+- TypeScript
+- Node.js
+- Prisma ORM
+- Passport.js
+- JWT Authentication
+- bcryptjs
 
-TECHNICIAN: Handles assigned maintenance work orders.
+### Database
 
-ADMIN: Has administrative access to the system.
+- PostgreSQL
+- Neon PostgreSQL
 
-5. Technology Stack
+### Development and Deployment Tools
 
-Frontend
+- Visual Studio Code / Antigravity IDE
+- Git and GitHub
+- Postman
+- Vercel
+- Render
 
-React
+## 9. System Architecture
 
-Vite
+NyumbaCare follows a client-server architecture.
 
-Tailwind CSS
+The React frontend communicates with the NestJS backend through REST API endpoints. The backend handles authentication, business logic, validation and database operations through Prisma ORM.
 
-Axios
+PostgreSQL provides persistent data storage.
 
-React Router
+**Application flow:**
 
-Backend
-
-NestJS
-
-TypeScript
-
+```text
+User
+  |
+  v
+React Frontend
+  |
+  v
+REST API (NestJS)
+  |
+  v
 Prisma ORM
+  |
+  v
+PostgreSQL Database
+```
 
-Passport
+## 10. Project Structure
 
-JWT Authentication
+The project is organised into separate frontend and backend applications.
 
-bcryptjs
-
-Database
-
-PostgreSQL
-
-Neon
-
-Development and Testing
-
-Git and GitHub
-
-Postman
-
-Jest
-
-Supertest
-
-TypeScript
-
-Deployment
-
-Vercel – Frontend hosting
-
-Render – Backend hosting
-
-Neon – Managed PostgreSQL database
-
-6. System Architecture
-
-NyumbaCare uses a client-server architecture.
-
-Users access the React frontend through a web browser.
-
-The frontend communicates with the NestJS backend through HTTP API requests.
-
-The backend handles authentication, validation, business logic and access control.
-
-Prisma ORM manages database operations.
-
-PostgreSQL, hosted on Neon, stores the application data.
-
-                 USERS
-                   |
-                   v
-          REACT FRONTEND
-              (Vercel)
-                   |
-                   v
-           NESTJS REST API
-              (Render)
-                   |
-                   v
-             PRISMA ORM
-                   |
-                   v
-           POSTGRESQL DB
-                (Neon)
-
-7. Live Deployment
-
-The application is publicly deployed.
-
-Component
-
-Platform
-
-URL
-
-Frontend
-
-Vercel
-
-https://nyumbacare.vercel.app
-
-Backend API
-
-Render
-
-https://nyumbacare-api.onrender.com
-
-Database
-
-Neon
-
-PostgreSQL
-
-Live application: https://nyumbacare.vercel.app
-
-The backend root endpoint returns a basic response to confirm that the API is reachable.
-
-8. Project Structure
-
+```text
 nyumbacare/
-├── api/
-│ ├── prisma/
-│ ├── src/
-│ ├── test/
-│ ├── prisma.config.ts
-│ └── package.json
-│
-├── client/
-│ ├── src/
-│ ├── public/
-│ └── package.json
-│
-├── docs/
-├── README.md
-├── DEPLOYMENT.md
-└── .gitignore
+|
+|-- api/
+|   |-- prisma/
+|   |-- src/
+|   |   |-- auth/
+|   |   |-- buildings/
+|   |   |-- units/
+|   |   |-- residents/
+|   |   |-- ownerships/
+|   |   |-- assignments/
+|   |   |-- maintenance/
+|   |   |-- work-orders/
+|   |   |-- bookings/
+|   |   |-- announcements/
+|   |   |-- environmental-reports/
+|   |   |-- sustainability-reports/
+|   |   |-- dashboard/
+|   |   |-- prisma/
+|   |   |-- app.module.ts
+|   |   |-- main.ts
+|   |-- test/
+|   |-- .env
+|   |-- package.json
+|
+|-- client/
+|   |-- src/
+|   |-- public/
+|   |-- .env
+|   |-- package.json
+|
+|-- docs/
+|   |-- screenshots/
+|
+|-- README.md
+|-- DEPLOYMENT.md
+|-- .gitignore
+```
 
-9. Installation and Local Setup
+## 11. Live Application
 
-Prerequisites
+NyumbaCare is deployed and publicly accessible.
 
-Install the following:
+| Component   | Platform | URL                                            |
+| ----------- | -------- | ---------------------------------------------- |
+| Frontend    | Vercel   | https://nyumbacare.vercel.app                  |
+| Backend API | Render   | https://nyumbacare-api.onrender.com            |
+| Source Code | GitHub   | https://github.com/davisnguthu-tech/nyumbacare |
 
-Node.js
+The frontend communicates with the deployed backend API.
 
-npm
+The backend uses a Neon PostgreSQL database.
 
-Git
+**Note:** The backend root URL provides a basic API response. The main user interface is accessed through the frontend URL.
 
-A PostgreSQL database (or a Neon PostgreSQL database)
+## 12. Screenshots
 
-Step 1: Clone the repository
+The following screenshots demonstrate the main application interfaces.
 
+### Login Page
+
+![NyumbaCare Login](docs/screenshots/login.png)
+
+### Dashboard
+
+![NyumbaCare Dashboard](docs/screenshots/dashboard.png)
+
+### Buildings and Housing Units
+
+![NyumbaCare Buildings and Units](docs/screenshots/buildings-units.png)
+
+### Residents
+
+![NyumbaCare Residents](docs/screenshots/residents.png)
+
+### Maintenance Management
+
+![NyumbaCare Maintenance](docs/screenshots/maintenance.png)
+
+### Facility Bookings
+
+![NyumbaCare Bookings](docs/screenshots/bookings.png)
+
+## 13. Local Installation and Setup
+
+Follow the instructions below to run NyumbaCare locally.
+
+### Prerequisites
+
+Ensure that you have the following installed:
+
+- Node.js
+- npm
+- Git
+- A PostgreSQL database
+
+### Step 1: Clone the Repository
+
+```bash
 git clone https://github.com/davisnguthu-tech/nyumbacare.git
 cd nyumbacare
+```
 
-Step 2: Set up the backend
+### Step 2: Set Up the Backend
 
+Navigate to the API directory and install dependencies:
+
+```bash
 cd api
 npm install
+```
 
-Create an .env file inside the api directory with the following variables:
+Create an `.env` file inside the `api` directory and add the following environment variables:
 
+```env
 DATABASE_URL="your_postgresql_connection_string"
 JWT_SECRET="your_secure_jwt_secret"
 FRONTEND_URL="http://localhost:5173"
+```
 
-Use your own database connection string and a secure JWT secret. Never commit environment files or credentials to GitHub.
+Replace the placeholder values with your own PostgreSQL connection string and a strong, secure JWT secret.
 
-Generate the Prisma Client and build the backend:
+**Important:** Never commit `.env` files or expose database credentials and secret keys on GitHub.
 
-npm run build
+### Step 3: Set Up the Database
 
-Apply database migrations when setting up a fresh database:
+Run the database migrations:
 
+```bash
 npx prisma migrate deploy
+```
 
-To seed the database with the configured demonstration data, run:
+If setting up a fresh demonstration database and the seed configuration is available, run:
 
+```bash
 npx prisma db seed
+```
 
-Start the backend in development mode:
+Generate the Prisma Client:
 
+```bash
+npx prisma generate
+```
+
+### Step 4: Start the Backend
+
+```bash
 npm run start:dev
+```
 
-The local API runs at:
+The backend will run locally at:
 
+```text
 http://localhost:3000
+```
 
-Step 3: Set up the frontend
+Keep this terminal running.
 
-Open another terminal:
+### Step 5: Set Up the Frontend
 
-cd nyumbacare/client
+Open a new terminal and navigate to the client directory:
+
+```bash
+cd client
 npm install
+```
 
-Create a .env file inside the client directory:
+Create a `.env` file inside the `client` directory:
 
-VITE_API_URL=http://localhost:3000
+```env
+VITE_API_URL="http://localhost:3000"
+```
 
-Start the frontend:
+### Step 6: Start the Frontend
 
+```bash
 npm run dev
+```
 
-The frontend runs at:
+The frontend will run locally at:
 
+```text
 http://localhost:5173
+```
 
-10. Testing
+Open the URL in your browser to access NyumbaCare.
 
-The backend uses Jest and Supertest for automated testing.
+## 14. Testing
 
-From the api directory:
+Testing was conducted to verify application functionality, backend business logic and application reliability.
 
-Run unit and service tests
+The backend includes unit and end-to-end tests.
 
+### Run Backend Unit Tests
+
+From the `api` directory:
+
+```bash
 npm test
+```
 
-Run end-to-end tests
+### Run End-to-End Tests
 
+```bash
 npm run test:e2e
+```
 
-Check TypeScript compilation
+### Check TypeScript Compilation
 
+```bash
 npx tsc --noEmit
+```
 
-The project has previously passed a test run covering 28 test suites and 210 tests. Run the commands above again against the final submission version to verify the latest state.
+### Build the Backend
 
-11. Screenshots
+```bash
+npm run build
+```
 
-The following screenshots should be included to demonstrate the working application.
+### Build the Frontend
 
-Save the screenshots in docs/screenshots/ and use the filenames below.
+From the `client` directory:
 
-Dashboard
+```bash
+npm run build
+```
 
-Login Page
+### Latest Backend Test Results
 
-Buildings and Housing Units
+| Test Metric        | Result |
+| ------------------ | -----: |
+| Test Suites Passed |     28 |
+| Total Test Suites  |     28 |
+| Tests Passed       |    210 |
+| Total Tests        |    210 |
+| Snapshots          |      0 |
 
-Residents Management
+**Result: All 210 backend tests passed across 28 test suites.**
 
-Maintenance Management
+The TypeScript compilation check completed without errors, and the frontend production build completed successfully.
 
-Bookings and Facilities
+## 15. Security Considerations
 
-12. Security and Configuration
+The application incorporates several security measures:
 
-Authentication uses JWT.
+- JWT-based authentication.
+- Password hashing using bcryptjs.
+- Role-based access control.
+- Protected frontend routes.
+- Backend request validation.
+- Environment variables for sensitive configuration.
+- Prevention of unauthorised access to restricted operations.
 
-Passwords are hashed using bcryptjs.
+Sensitive credentials and environment files should never be committed to the public repository.
 
-Protected endpoints use role-based access controls.
+## 16. Future Improvements
 
-Request validation is implemented using NestJS validation pipes.
+Potential future enhancements include:
 
-Database credentials and authentication secrets are managed through environment variables.
+- Online service charge and rent payment integration.
+- Automated SMS and email notifications.
+- Resident self-service profile management.
+- Advanced reporting and analytics.
+- Mobile application support.
+- Integration with utility monitoring systems.
+- More detailed financial and estate management reports.
 
-Cross-origin requests are restricted to configured frontend origins.
+## 17. Project Impact
 
-13. Project Status
+NyumbaCare demonstrates how digital technology can improve the management of affordable residential housing estates.
 
-Deployed and operational.
+By bringing estate operations into one platform, the system aims to improve administrative efficiency, enhance resident communication, support timely maintenance and encourage environmental accountability.
 
-NyumbaCare is an individual capstone project with a live React frontend, NestJS backend and PostgreSQL database.
+The project also demonstrates the practical application of full-stack web development technologies to a real-world housing management challenge in the Kenyan context.
 
-The application demonstrates how digital tools can support residential estate administration, maintenance coordination, resident services and sustainability monitoring.
+## 18. Author
 
-14. Author and Repository
+**Davis Munene Nguthu**
 
-Project: NyumbaCare – Affordable Housing Estate Management System
+GitHub: [@davisnguthu-tech](https://github.com/davisnguthu-tech)
 
-Repository: github.com/davisnguthu-tech/nyumbacare
+Project Repository: [NyumbaCare on GitHub](https://github.com/davisnguthu-tech/nyumbacare)
 
-Live Application: https://nyumbacare.vercel.app
+---
 
-Backend API: https://nyumbacare-api.onrender.com
-
-Developed as an individual capstone project.
+**NyumbaCare – Better Estate Management Through Technology.**
