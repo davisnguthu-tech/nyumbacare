@@ -84,13 +84,16 @@ function SustainabilityReportsPage() {
         </div>
 
         <div className="rounded-xl bg-white p-5 shadow-sm">
-          <p className="text-sm text-slate-500">Combined Reported Quantity</p>
-          <p className="mt-2 text-3xl font-bold text-green-700">
-            {totalQuantity.toLocaleString('en-KE')}
-          </p>
-          <p className="mt-1 text-xs text-slate-400">
-            Quantities may use different measurement units.
-          </p>
+          <p className="text-sm text-slate-500">
+  Total Reported Quantity (Mixed Units)
+</p>
+<p className="mt-2 text-3xl font-bold text-green-700">
+  {totalQuantity.toLocaleString('en-KE')}
+</p>
+<p className="mt-1 text-xs text-slate-400">
+  Simple sum of reported quantities across different measurement units.
+  This is not a combined environmental measurement.
+</p>
         </div>
       </div>
 
