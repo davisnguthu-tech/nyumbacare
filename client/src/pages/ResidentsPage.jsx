@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from 'react';
 
 import api from '../services/api';
@@ -15,7 +16,7 @@ function ResidentsPage() {
       } catch (error) {
         setError(
           error.response?.data?.message ||
-          'Unable to load residents.',
+            'Unable to load residents.',
         );
       } finally {
         setLoading(false);
@@ -26,7 +27,11 @@ function ResidentsPage() {
   }, []);
 
   if (loading) {
-    return <p className="text-slate-600">Loading residents...</p>;
+    return (
+      <p className="text-slate-600">
+        Loading residents...
+      </p>
+    );
   }
 
   if (error) {
@@ -67,17 +72,30 @@ function ResidentsPage() {
             <table className="w-full text-left text-sm">
               <thead className="bg-slate-50 text-slate-600">
                 <tr>
-                  <th className="px-5 py-4 font-semibold">Resident</th>
-                  <th className="px-5 py-4 font-semibold">Email</th>
-                  <th className="px-5 py-4 font-semibold">Phone</th>
-                  <th className="px-5 py-4 font-semibold">Ownership</th>
-                  <th className="px-5 py-4 font-semibold">Occupancy</th>
+                  <th className="px-5 py-4 font-semibold">
+                    Resident
+                  </th>
+                  <th className="px-5 py-4 font-semibold">
+                    Email
+                  </th>
+                  <th className="px-5 py-4 font-semibold">
+                    Phone
+                  </th>
+                  <th className="px-5 py-4 font-semibold">
+                    Ownership
+                  </th>
+                  <th className="px-5 py-4 font-semibold">
+                    Occupancy
+                  </th>
                 </tr>
               </thead>
 
               <tbody className="divide-y divide-slate-100">
                 {residents.map((resident) => (
-                  <tr key={resident.id} className="hover:bg-slate-50">
+                  <tr
+                    key={resident.id}
+                    className="hover:bg-slate-50"
+                  >
                     <td className="px-5 py-4 font-semibold text-slate-800">
                       {resident.fullName}
                     </td>
@@ -91,11 +109,11 @@ function ResidentsPage() {
                     </td>
 
                     <td className="px-5 py-4 text-slate-600">
-                      {resident.ownerships?.length || 0} record(s)
+                      {resident.unitOwnerships?.length || 0} record(s)
                     </td>
 
                     <td className="px-5 py-4 text-slate-600">
-                      {resident.assignments?.filter(
+                      {resident.unitAssignments?.filter(
                         (assignment) => !assignment.endDate,
                       ).length || 0} active
                     </td>
