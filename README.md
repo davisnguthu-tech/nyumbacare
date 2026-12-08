@@ -211,17 +211,17 @@ PostgreSQL provides persistent data storage.
 
 ```text
 User
-  |
-  v
+ |
+ v
 React Frontend
-  |
-  v
+ |
+ v
 REST API (NestJS)
-  |
-  v
+ |
+ v
 Prisma ORM
-  |
-  v
+ |
+ v
 PostgreSQL Database
 ```
 
@@ -293,11 +293,12 @@ nyumbacare/
 
 NyumbaCare is deployed and publicly accessible.
 
-| Component   | Platform | URL                                            |
-| ----------- | -------- | ---------------------------------------------- |
-| Frontend    | Vercel   | https://nyumbacare.vercel.app                  |
-| Backend API | Render   | https://nyumbacare-api.onrender.com            |
-| Source Code | GitHub   | https://github.com/davisnguthu-tech/nyumbacare |
+| Component         | Platform | URL                                            |
+| ----------------- | -------- | ---------------------------------------------- |
+| Frontend          | Vercel   | https://nyumbacare.vercel.app                  |
+| Backend API       | Render   | https://nyumbacare-api.onrender.com            |
+| API Documentation | Swagger  | https://nyumbacare-api.onrender.com/api/docs/  |
+| Source Code       | GitHub   | https://github.com/davisnguthu-tech/nyumbacare |
 
 The frontend communicates with the deployed backend API.
 
@@ -311,7 +312,7 @@ The backend uses a Neon PostgreSQL database.
 
 **Note:** The Neon dashboard is access-controlled. Database credentials and connection strings are not included in this repository.
 
-The backend root URL provides a basic API response. The main user interface is accessed through the frontend URL.
+The backend API provides REST endpoints consumed by the frontend. Interactive API documentation is available through Swagger UI, allowing users to explore endpoints and test API requests.
 
 ## 13. Screenshots
 
@@ -506,21 +507,20 @@ npm run build
 
 ### 15.3 Latest Automated Test Results
 
-The latest backend automated test execution produced the following results:
+The latest verified backend automated test execution produced the following results:
 
-| Test Metric        |         Result |
-| ------------------ | -------------: |
-| Test Suites Passed |             28 |
-| Total Test Suites  |             28 |
-| Tests Passed       |            210 |
-| Total Tests        |            210 |
-| Failed Tests       |              0 |
-| Snapshots          |              0 |
-| Execution Time     | 11.671 seconds |
+| Test Metric        | Result |
+| ------------------ | -----: |
+| Test Suites Passed |     32 |
+| Total Test Suites  |     32 |
+| Tests Passed       |    225 |
+| Total Tests        |    225 |
+| Failed Tests       |      0 |
+| Snapshots          |      0 |
 
 **Test Outcome: SUCCESSFUL**
 
-All 210 backend tests passed across 28 test suites.
+All 225 backend automated tests passed across 32 test suites, with zero failures.
 
 Additional verification:
 
@@ -528,8 +528,26 @@ Additional verification:
 - Backend production build completed successfully.
 - Frontend production build completed successfully.
 - Live application login and dashboard functionality were verified.
+- Swagger API documentation was configured and deployed.
+- Protected API endpoints support JWT bearer authentication.
 
-These results demonstrate that the implemented backend functionality and tested business workflows are operating as expected at the time of testing.
+These results demonstrate that the implemented backend functionality and tested business workflows were operating as expected at the time of verification.
+
+### 15.4 API Documentation
+
+NyumbaCare provides interactive API documentation through Swagger UI.
+
+**Swagger Documentation:**
+
+https://nyumbacare-api.onrender.com/api/docs/
+
+**OpenAPI Specification:**
+
+https://nyumbacare-api.onrender.com/api/docs-json
+
+The documentation describes the available API endpoints, request schemas and authentication requirements.
+
+Protected endpoints use JWT bearer authentication. Users can select the **Authorize** button in Swagger UI and provide a valid access token to test protected endpoints.
 
 ## 16. Security Considerations
 
