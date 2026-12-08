@@ -1,3 +1,4 @@
+
 import {
   Controller,
   Get,
@@ -9,6 +10,7 @@ import {
   Req,
   UseGuards,
 } from '@nestjs/common';
+import { ApiBearerAuth } from '@nestjs/swagger';
 
 import { BookingsService } from './bookings.service';
 import { CreateBookingDto } from './dto/create-booking.dto';
@@ -19,6 +21,7 @@ import { Roles } from '../auth/roles.decorator/roles.decorator';
 
 import { BookingStatus } from '../generated/prisma/client';
 
+@ApiBearerAuth()
 @Controller('bookings')
 @UseGuards(JwtAuthGuard, RolesGuard)
 export class BookingsController {

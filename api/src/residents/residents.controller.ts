@@ -1,3 +1,4 @@
+
 import {
   Controller,
   Get,
@@ -7,6 +8,7 @@ import {
   Body,
   UseGuards,
 } from '@nestjs/common';
+import { ApiBearerAuth } from '@nestjs/swagger';
 
 import { ResidentsService } from './residents.service';
 import { CreateResidentDto } from './dto/create-resident.dto/create-resident.dto';
@@ -15,6 +17,7 @@ import { JwtAuthGuard } from '../auth/jwt-auth.guard/jwt-auth.guard';
 import { RolesGuard } from '../auth/roles.guard/roles.guard';
 import { Roles } from '../auth/roles.decorator/roles.decorator';
 
+@ApiBearerAuth()
 @Controller('residents')
 @UseGuards(JwtAuthGuard, RolesGuard)
 @Roles('ESTATE_MANAGER', 'ADMIN')

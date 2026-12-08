@@ -1,3 +1,4 @@
+
 import {
   Controller,
   Get,
@@ -9,12 +10,14 @@ import {
   ParseIntPipe,
   UseGuards,
 } from '@nestjs/common';
+import { ApiBearerAuth } from '@nestjs/swagger';
 
 import { BuildingsService } from './buildings.service';
 import { JwtAuthGuard } from '../auth/jwt-auth.guard/jwt-auth.guard';
 import { RolesGuard } from '../auth/roles.guard/roles.guard';
 import { Roles } from '../auth/roles.decorator/roles.decorator';
 
+@ApiBearerAuth()
 @Controller('buildings')
 @UseGuards(JwtAuthGuard)
 export class BuildingsController {

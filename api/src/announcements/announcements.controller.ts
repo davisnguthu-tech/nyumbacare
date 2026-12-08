@@ -1,3 +1,4 @@
+
 import {
   Controller,
   Get,
@@ -10,8 +11,16 @@ import {
   Req,
   UseGuards,
 } from '@nestjs/common';
+import { ApiBearerAuth } from '@nestjs/swagger';
 
-import { IsBoolean, IsOptional, IsString, IsNotEmpty, MinLength, MaxLength } from 'class-validator';
+import {
+  IsBoolean,
+  IsOptional,
+  IsString,
+  IsNotEmpty,
+  MinLength,
+  MaxLength,
+} from 'class-validator';
 
 import { AnnouncementsService } from './announcements.service';
 import { CreateAnnouncementDto } from './dto/create-announcement.dto';
@@ -40,6 +49,7 @@ class UpdateAnnouncementDto {
   published?: boolean;
 }
 
+@ApiBearerAuth()
 @Controller('announcements')
 @UseGuards(JwtAuthGuard, RolesGuard)
 export class AnnouncementsController {

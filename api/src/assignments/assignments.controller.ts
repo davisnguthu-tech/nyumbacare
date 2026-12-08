@@ -1,3 +1,4 @@
+
 import {
   Controller,
   Get,
@@ -8,6 +9,7 @@ import {
   ParseIntPipe,
   UseGuards,
 } from '@nestjs/common';
+import { ApiBearerAuth } from '@nestjs/swagger';
 
 import { AssignmentsService } from './assignments.service';
 
@@ -15,6 +17,7 @@ import { JwtAuthGuard } from '../auth/jwt-auth.guard/jwt-auth.guard';
 import { RolesGuard } from '../auth/roles.guard/roles.guard';
 import { Roles } from '../auth/roles.decorator/roles.decorator';
 
+@ApiBearerAuth()
 @Controller('assignments')
 @UseGuards(JwtAuthGuard, RolesGuard)
 @Roles('ESTATE_MANAGER', 'ADMIN')

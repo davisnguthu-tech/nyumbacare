@@ -1,3 +1,4 @@
+
 import {
   Controller,
   Get,
@@ -8,6 +9,7 @@ import {
   Req,
   UseGuards,
 } from '@nestjs/common';
+import { ApiBearerAuth } from '@nestjs/swagger';
 
 import { SustainabilityReportsService } from './sustainability-reports.service';
 import { CreateSustainabilityReportDto } from './dto/create-sustainability-report.dto';
@@ -16,6 +18,7 @@ import { JwtAuthGuard } from '../auth/jwt-auth.guard/jwt-auth.guard';
 import { RolesGuard } from '../auth/roles.guard/roles.guard';
 import { Roles } from '../auth/roles.decorator/roles.decorator';
 
+@ApiBearerAuth()
 @Controller('sustainability-reports')
 @UseGuards(JwtAuthGuard, RolesGuard)
 @Roles('ESTATE_MANAGER', 'ADMIN')

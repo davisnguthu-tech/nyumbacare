@@ -1,3 +1,4 @@
+
 import {
   Body,
   Controller,
@@ -6,6 +7,7 @@ import {
   Req,
   UseGuards,
 } from '@nestjs/common';
+import { ApiBearerAuth } from '@nestjs/swagger';
 
 import { AuthService } from './auth.service';
 import { JwtAuthGuard } from './jwt-auth.guard/jwt-auth.guard';
@@ -18,7 +20,7 @@ export class AuthController {
     private readonly authService: AuthService,
   ) {}
 
-  // User login
+  // Public user login
   @Post('login')
   async login(
     @Body('email') email: string,
@@ -28,6 +30,7 @@ export class AuthController {
   }
 
   // Protected profile endpoint
+  @ApiBearerAuth()
   @UseGuards(JwtAuthGuard)
   @Get('profile')
   getProfile(
@@ -44,6 +47,7 @@ export class AuthController {
   }
 
   // Estate manager and administrator test endpoint
+  @ApiBearerAuth()
   @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles('ESTATE_MANAGER', 'ADMIN')
   @Get('manager-test')

@@ -1,3 +1,4 @@
+
 import {
   Controller,
   Get,
@@ -9,6 +10,7 @@ import {
   Req,
   UseGuards,
 } from '@nestjs/common';
+import { ApiBearerAuth } from '@nestjs/swagger';
 
 import { EnvironmentalReportsService } from './environmental-reports.service';
 import { CreateEnvironmentalReportDto } from './dto/create-environmental-report.dto';
@@ -18,6 +20,7 @@ import { JwtAuthGuard } from '../auth/jwt-auth.guard/jwt-auth.guard';
 import { RolesGuard } from '../auth/roles.guard/roles.guard';
 import { Roles } from '../auth/roles.decorator/roles.decorator';
 
+@ApiBearerAuth()
 @Controller('environmental-reports')
 @UseGuards(JwtAuthGuard, RolesGuard)
 export class EnvironmentalReportsController {

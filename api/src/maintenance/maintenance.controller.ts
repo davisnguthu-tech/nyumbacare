@@ -1,3 +1,4 @@
+
 import {
   Controller,
   Get,
@@ -8,6 +9,7 @@ import {
   Req,
   UseGuards,
 } from '@nestjs/common';
+import { ApiBearerAuth } from '@nestjs/swagger';
 
 import { MaintenanceService } from './maintenance.service';
 
@@ -16,6 +18,7 @@ import { RolesGuard } from '../auth/roles.guard/roles.guard';
 import { Roles } from '../auth/roles.decorator/roles.decorator';
 import { CreateMaintenanceRequestDto } from './dto/create-maintenance-request.dto';
 
+@ApiBearerAuth()
 @Controller('maintenance')
 @UseGuards(JwtAuthGuard, RolesGuard)
 export class MaintenanceController {
