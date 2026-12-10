@@ -1,3 +1,4 @@
+
 import { Test, TestingModule } from '@nestjs/testing';
 
 import { WorkOrdersController } from './work-orders.controller';
@@ -50,9 +51,7 @@ describe('WorkOrdersController', () => {
 
       const expectedResult = { id: 1, status: 'ASSIGNED' };
 
-      mockWorkOrdersService.assign.mockResolvedValue(
-        expectedResult,
-      );
+      mockWorkOrdersService.assign.mockResolvedValue(expectedResult);
 
       await expect(controller.assign(data)).resolves.toEqual(
         expectedResult,
@@ -63,40 +62,54 @@ describe('WorkOrdersController', () => {
   });
 
   describe('findAll', () => {
-    it('should return all work orders', async () => {
+    it('should return work orders using the authenticated user ID and role', async () => {
       const expectedResult = [
         { id: 1, status: 'ASSIGNED' },
         { id: 2, status: 'IN_PROGRESS' },
       ];
 
-      mockWorkOrdersService.findAll.mockResolvedValue(
+      const request = {
+        user: {
+          id: 5,
+          role: 'TECHNICIAN',
+        },
+      };
+
+      mockWorkOrdersService.findAll.mockResolvedValue(expectedResult);
+
+      await expect(controller.findAll(request)).resolves.toEqual(
         expectedResult,
       );
 
-      await expect(controller.findAll()).resolves.toEqual(
-        expectedResult,
-      );
-
-      expect(service.findAll).toHaveBeenCalled();
+      expect(service.findAll).toHaveBeenCalledWith(5, 'TECHNICIAN');
     });
   });
 
   describe('findOne', () => {
-    it('should return one work order by ID', async () => {
+    it('should return one work order using the authenticated user ID and role', async () => {
       const expectedResult = {
         id: 1,
         status: 'ASSIGNED',
       };
 
-      mockWorkOrdersService.findOne.mockResolvedValue(
-        expectedResult,
-      );
+      const request = {
+        user: {
+          id: 5,
+          role: 'TECHNICIAN',
+        },
+      };
 
-      await expect(controller.findOne(1)).resolves.toEqual(
-        expectedResult,
-      );
+      mockWorkOrdersService.findOne.mockResolvedValue(expectedResult);
 
-      expect(service.findOne).toHaveBeenCalledWith(1);
+      await expect(
+        controller.findOne(1, request),
+      ).resolves.toEqual(expectedResult);
+
+      expect(service.findOne).toHaveBeenCalledWith(
+        1,
+        5,
+        'TECHNICIAN',
+      );
     });
   });
 
@@ -107,9 +120,7 @@ describe('WorkOrdersController', () => {
         status: 'IN_PROGRESS',
       };
 
-      mockWorkOrdersService.start.mockResolvedValue(
-        expectedResult,
-      );
+      mockWorkOrdersService.start.mockResolvedValue(expectedResult);
 
       await expect(
         controller.start(1, { user: { id: 5 } }),
@@ -122,26 +133,21 @@ describe('WorkOrdersController', () => {
   describe('complete', () => {
     it('should complete a work order using the authenticated technician ID and completion data', async () => {
       const data = {
-  notes: 'Replaced the faulty kitchen tap.',
-};
+        notes: 'Replaced the faulty kitchen tap.',
+      };
+
       const expectedResult = {
         id: 1,
         status: 'COMPLETED',
       };
 
-      mockWorkOrdersService.complete.mockResolvedValue(
-        expectedResult,
-      );
+      mockWorkOrdersService.complete.mockResolvedValue(expectedResult);
 
       await expect(
         controller.complete(1, { user: { id: 5 } }, data),
       ).resolves.toEqual(expectedResult);
 
-      expect(service.complete).toHaveBeenCalledWith(
-        1,
-        5,
-        data,
-      );
+      expect(service.complete).toHaveBeenCalledWith(1, 5, data);
     });
   });
 });

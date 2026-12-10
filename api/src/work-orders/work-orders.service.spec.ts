@@ -1,3 +1,4 @@
+
 import {
   BadRequestException,
   ConflictException,
@@ -131,7 +132,6 @@ describe('WorkOrdersService', () => {
       );
 
       mockPrisma.user.findUnique.mockResolvedValue(technician);
-
       mockTransaction.workOrder.create.mockResolvedValue(workOrder);
 
       const result = await service.assign(assignData as any);
@@ -166,25 +166,63 @@ describe('WorkOrdersService', () => {
   });
 
   describe('findAll', () => {
-    it('should retrieve all work orders', async () => {
+    it('should retrieve only the authenticated technician work orders', async () => {
       const workOrders = [workOrder];
 
       mockPrisma.workOrder.findMany.mockResolvedValue(workOrders);
 
-      const result = await service.findAll();
+      const result = await service.findAll(5, 'TECHNICIAN');
 
       expect(result).toEqual(workOrders);
-      expect(mockPrisma.workOrder.findMany).toHaveBeenCalled();
+
+      expect(mockPrisma.workOrder.findMany).toHaveBeenCalledWith(
+        expect.objectContaining({
+          where: { technicianId: 5 },
+        }),
+      );
+    });
+
+    it('should allow estate managers to retrieve all work orders', async () => {
+      const workOrders = [workOrder];
+
+      mockPrisma.workOrder.findMany.mockResolvedValue(workOrders);
+
+      const result = await service.findAll(1, 'ESTATE_MANAGER');
+
+      expect(result).toEqual(workOrders);
+
+      expect(mockPrisma.workOrder.findMany).toHaveBeenCalledWith(
+        expect.objectContaining({
+          where: {},
+        }),
+      );
+    });
+
+    it('should allow admins to retrieve all work orders', async () => {
+      const workOrders = [workOrder];
+
+      mockPrisma.workOrder.findMany.mockResolvedValue(workOrders);
+
+      const result = await service.findAll(2, 'ADMIN');
+
+      expect(result).toEqual(workOrders);
+
+      expect(mockPrisma.workOrder.findMany).toHaveBeenCalledWith(
+        expect.objectContaining({
+          where: {},
+        }),
+      );
     });
   });
 
   describe('findOne', () => {
-    it('should retrieve a work order by ID', async () => {
+    it('should retrieve a work order assigned to the authenticated technician', async () => {
       mockPrisma.workOrder.findUnique.mockResolvedValue(workOrder);
 
-      const result = await service.findOne(10);
+      const result = await service.findOne(10, 5, 'TECHNICIAN');
 
       expect(result).toEqual(workOrder);
+
       expect(mockPrisma.workOrder.findUnique).toHaveBeenCalledWith({
         where: { id: 10 },
         include: {
@@ -209,11 +247,27 @@ describe('WorkOrdersService', () => {
       });
     });
 
+    it('should reject a technician viewing another technician work order', async () => {
+      mockPrisma.workOrder.findUnique.mockResolvedValue(workOrder);
+
+      await expect(
+        service.findOne(10, 99, 'TECHNICIAN'),
+      ).rejects.toThrow(ForbiddenException);
+    });
+
+    it('should allow a manager to retrieve another technician work order', async () => {
+      mockPrisma.workOrder.findUnique.mockResolvedValue(workOrder);
+
+      const result = await service.findOne(10, 1, 'ESTATE_MANAGER');
+
+      expect(result).toEqual(workOrder);
+    });
+
     it('should reject a work order that does not exist', async () => {
       mockPrisma.workOrder.findUnique.mockResolvedValue(null);
 
       await expect(
-        service.findOne(99),
+        service.findOne(99, 5, 'TECHNICIAN'),
       ).rejects.toThrow(NotFoundException);
     });
   });

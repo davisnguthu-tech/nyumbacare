@@ -1,7 +1,12 @@
+
 import { useEffect, useState } from 'react';
 import api from '../services/api';
+import { useAuth } from '../context/AuthContext';
 
 function AnnouncementsPage() {
+  const { user } = useAuth();
+  const isResident = user?.role === 'RESIDENT';
+
   const [announcements, setAnnouncements] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -9,7 +14,14 @@ function AnnouncementsPage() {
   useEffect(() => {
     async function fetchAnnouncements() {
       try {
-        const response = await api.get('/announcements/management/all');
+        setLoading(true);
+        setError('');
+
+        const endpoint = isResident
+          ? '/announcements'
+          : '/announcements/management/all';
+
+        const response = await api.get(endpoint);
         setAnnouncements(response.data);
       } catch (err) {
         setError(
@@ -22,7 +34,7 @@ function AnnouncementsPage() {
     }
 
     fetchAnnouncements();
-  }, []);
+  }, [isResident]);
 
   const published = announcements.filter(
     (announcement) => announcement.published,
@@ -38,34 +50,39 @@ function AnnouncementsPage() {
         <h1 className="text-2xl font-bold text-slate-800">
           Estate Announcements
         </h1>
+
         <p className="mt-1 text-sm text-slate-500">
-          View published notices and draft announcements for residents.
+          {isResident
+            ? 'Stay informed about important notices and updates from estate management.'
+            : 'View published notices and draft announcements for residents.'}
         </p>
       </div>
 
       {error && (
         <div className="rounded-lg bg-red-100 p-4 text-sm text-red-700">
-          {error}
+          {Array.isArray(error) ? error.join(', ') : error}
         </div>
       )}
 
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-        {[
-          { label: 'Total Announcements', value: announcements.length },
-          { label: 'Published', value: published },
-          { label: 'Drafts', value: drafts },
-        ].map((item) => (
-          <div
-            key={item.label}
-            className="rounded-xl bg-white p-5 shadow-sm"
-          >
-            <p className="text-sm text-slate-500">{item.label}</p>
-            <p className="mt-2 text-3xl font-bold text-slate-800">
-              {item.value}
-            </p>
-          </div>
-        ))}
-      </div>
+      {!isResident && (
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+          {[
+            { label: 'Total Announcements', value: announcements.length },
+            { label: 'Published', value: published },
+            { label: 'Drafts', value: drafts },
+          ].map((item) => (
+            <div
+              key={item.label}
+              className="rounded-xl bg-white p-5 shadow-sm"
+            >
+              <p className="text-sm text-slate-500">{item.label}</p>
+              <p className="mt-2 text-3xl font-bold text-slate-800">
+                {item.value}
+              </p>
+            </div>
+          ))}
+        </div>
+      )}
 
       <div className="space-y-4">
         {loading ? (
@@ -74,7 +91,7 @@ function AnnouncementsPage() {
           </div>
         ) : announcements.length === 0 ? (
           <div className="rounded-xl bg-white p-6 text-sm text-slate-500 shadow-sm">
-            No announcements found.
+            No published announcements are currently available.
           </div>
         ) : (
           announcements.map((announcement) => (
@@ -89,30 +106,35 @@ function AnnouncementsPage() {
                   </h2>
 
                   <p className="mt-1 text-xs text-slate-500">
-                    Posted {new Date(announcement.createdAt).toLocaleDateString('en-KE')}
+                    Posted{' '}
+                    {new Date(announcement.createdAt).toLocaleDateString('en-KE')}
                   </p>
                 </div>
 
-                <span
-                  className={`rounded-full px-3 py-1 text-xs font-semibold ${
-                    announcement.published
-                      ? 'bg-green-100 text-green-800'
-                      : 'bg-yellow-100 text-yellow-800'
-                  }`}
-                >
-                  {announcement.published ? 'Published' : 'Draft'}
-                </span>
+                {!isResident && (
+                  <span
+                    className={`rounded-full px-3 py-1 text-xs font-semibold ${
+                      announcement.published
+                        ? 'bg-green-100 text-green-800'
+                        : 'bg-yellow-100 text-yellow-800'
+                    }`}
+                  >
+                    {announcement.published ? 'Published' : 'Draft'}
+                  </span>
+                )}
               </div>
 
               <p className="mt-4 whitespace-pre-line text-sm leading-6 text-slate-600">
                 {announcement.content}
               </p>
 
-              <div className="mt-4 border-t border-slate-100 pt-3">
-                <p className="text-xs text-slate-500">
-                  Announcement #{announcement.id}
-                </p>
-              </div>
+              {!isResident && (
+                <div className="mt-4 border-t border-slate-100 pt-3">
+                  <p className="text-xs text-slate-500">
+                    Announcement #{announcement.id}
+                  </p>
+                </div>
+              )}
             </article>
           ))
         )}

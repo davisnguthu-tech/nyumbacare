@@ -1,7 +1,12 @@
+
 import { useEffect, useState } from 'react';
 import api from '../services/api';
+import { useAuth } from '../context/AuthContext';
 
 function FacilitiesPage() {
+  const { user } = useAuth();
+  const isResident = user?.role === 'RESIDENT';
+
   const [facilities, setFacilities] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -34,10 +39,13 @@ function FacilitiesPage() {
     <div className="space-y-6">
       <div>
         <h1 className="text-2xl font-bold text-slate-800">
-          Facilities Management
+          {isResident ? 'Estate Facilities' : 'Facilities Management'}
         </h1>
+
         <p className="mt-1 text-sm text-slate-500">
-          View and manage shared facilities at Mwangaza Court.
+          {isResident
+            ? 'Explore shared facilities at Mwangaza Court and check which ones require booking.'
+            : 'View and manage shared facilities at Mwangaza Court.'}
         </p>
       </div>
 
@@ -91,9 +99,11 @@ function FacilitiesPage() {
                   </p>
                 </div>
 
-                <span className="rounded-lg bg-blue-50 px-3 py-2 text-xs font-semibold text-blue-700">
-                  Facility #{facility.id}
-                </span>
+                {!isResident && (
+                  <span className="rounded-lg bg-blue-50 px-3 py-2 text-xs font-semibold text-blue-700">
+                    Facility #{facility.id}
+                  </span>
+                )}
               </div>
 
               <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-4">
@@ -109,9 +119,11 @@ function FacilitiesPage() {
                     : 'Open Access'}
                 </span>
 
-                <p className="text-xs text-slate-500">
-                  {facility._count?.bookings ?? 0} bookings recorded
-                </p>
+                {!isResident && (
+                  <p className="text-xs text-slate-500">
+                    {facility._count?.bookings ?? 0} bookings recorded
+                  </p>
+                )}
               </div>
             </div>
           ))}

@@ -1,9 +1,9 @@
 
 import {
-  Body,
   Controller,
   Get,
   Post,
+  Body,
   Req,
   UseGuards,
 } from '@nestjs/common';
@@ -44,6 +44,15 @@ export class AuthController {
     },
   ) {
     return request.user;
+  }
+
+  // Retrieve technicians for work-order assignments
+  @ApiBearerAuth()
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles('ESTATE_MANAGER', 'ADMIN')
+  @Get('technicians')
+  findTechnicians() {
+    return this.authService.findTechnicians();
   }
 
   // Estate manager and administrator test endpoint

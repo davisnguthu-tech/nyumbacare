@@ -1,3 +1,4 @@
+
 import {
   Injectable,
   NotFoundException,
@@ -64,7 +65,49 @@ export class MaintenanceService {
     });
   }
 
-  // Estate managers retrieve all maintenance requests
+  // Residents retrieve only their own maintenance requests
+  async findMyRequests(userId: number) {
+    const resident = await this.prisma.resident.findUnique({
+      where: {
+        userId,
+      },
+    });
+
+    if (!resident) {
+      throw new NotFoundException(
+        'Resident profile not found.',
+      );
+    }
+
+    return this.prisma.maintenanceRequest.findMany({
+      where: {
+        residentId: resident.id,
+      },
+      include: {
+        unit: {
+          include: {
+            building: true,
+          },
+        },
+        workOrder: {
+          include: {
+            technician: {
+              select: {
+                id: true,
+                email: true,
+                role: true,
+              },
+            },
+          },
+        },
+      },
+      orderBy: {
+        createdAt: 'desc',
+      },
+    });
+  }
+
+  // Estate managers and technicians retrieve all maintenance requests
   async findAll() {
     return this.prisma.maintenanceRequest.findMany({
       include: {

@@ -1,3 +1,4 @@
+
 import {
   Injectable,
   NotFoundException,
@@ -65,6 +66,40 @@ export class EnvironmentalReportsService {
       include: {
         resident: true,
         estate: true,
+      },
+    });
+  }
+
+  // Residents retrieve only their own environmental reports
+  async findMyReports(userId: number) {
+    const resident = await this.prisma.resident.findUnique({
+      where: {
+        userId,
+      },
+    });
+
+    if (!resident) {
+      throw new NotFoundException(
+        'Resident profile not found.',
+      );
+    }
+
+    return this.prisma.environmentalReport.findMany({
+      where: {
+        residentId: resident.id,
+      },
+      include: {
+        estate: true,
+        reviewedBy: {
+          select: {
+            id: true,
+            email: true,
+            role: true,
+          },
+        },
+      },
+      orderBy: {
+        createdAt: 'desc',
       },
     });
   }
@@ -137,10 +172,10 @@ export class EnvironmentalReportsService {
     }
 
     const allowedStatuses: EnvironmentalReportStatus[] = [
-  EnvironmentalReportStatus.UNDER_REVIEW,
-  EnvironmentalReportStatus.ACTION_TAKEN,
-  EnvironmentalReportStatus.RESOLVED,
-];
+      EnvironmentalReportStatus.UNDER_REVIEW,
+      EnvironmentalReportStatus.ACTION_TAKEN,
+      EnvironmentalReportStatus.RESOLVED,
+    ];
 
     if (!allowedStatuses.includes(status)) {
       throw new ForbiddenException(

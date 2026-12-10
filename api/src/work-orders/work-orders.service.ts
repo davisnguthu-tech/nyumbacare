@@ -1,3 +1,4 @@
+
 import {
   Injectable,
   NotFoundException,
@@ -86,9 +87,14 @@ export class WorkOrdersService {
     );
   }
 
-  // List all work orders
-  async findAll() {
+  // Managers and admins see all work orders.
+  // Technicians see only work orders assigned to them.
+  async findAll(userId: number, userRole: string) {
     return this.prisma.workOrder.findMany({
+      where:
+        userRole === 'TECHNICIAN'
+          ? { technicianId: userId }
+          : {},
       include: {
         technician: {
           select: {
@@ -114,8 +120,9 @@ export class WorkOrdersService {
     });
   }
 
-  // View one work order
-  async findOne(id: number) {
+  // Managers and admins can view all work orders.
+  // Technicians can view only their own work orders.
+  async findOne(id: number, userId: number, userRole: string) {
     const workOrder = await this.prisma.workOrder.findUnique({
       where: { id },
       include: {
@@ -141,6 +148,15 @@ export class WorkOrdersService {
 
     if (!workOrder) {
       throw new NotFoundException('Work order not found.');
+    }
+
+    if (
+      userRole === 'TECHNICIAN' &&
+      workOrder.technicianId !== userId
+    ) {
+      throw new ForbiddenException(
+        'You can only view work orders assigned to you.',
+      );
     }
 
     return workOrder;

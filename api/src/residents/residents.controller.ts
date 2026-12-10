@@ -1,4 +1,5 @@
 
+
 import {
   Controller,
   Get,
@@ -6,6 +7,7 @@ import {
   Param,
   ParseIntPipe,
   Body,
+  Req,
   UseGuards,
 } from '@nestjs/common';
 import { ApiBearerAuth } from '@nestjs/swagger';
@@ -20,20 +22,32 @@ import { Roles } from '../auth/roles.decorator/roles.decorator';
 @ApiBearerAuth()
 @Controller('residents')
 @UseGuards(JwtAuthGuard, RolesGuard)
-@Roles('ESTATE_MANAGER', 'ADMIN')
 export class ResidentsController {
   constructor(
     private readonly residentsService: ResidentsService,
   ) {}
 
+  // Retrieve the logged-in resident's own profile
+  @Get('me')
+  @Roles('RESIDENT')
+  findMyProfile(
+    @Req() request: { user: { id: number } },
+  ) {
+    return this.residentsService.findMyProfile(
+      request.user.id,
+    );
+  }
+
   // Retrieve all residents
   @Get()
+  @Roles('ESTATE_MANAGER', 'ADMIN')
   findAll() {
     return this.residentsService.findAll();
   }
 
   // Retrieve one resident by ID
   @Get(':id')
+  @Roles('ESTATE_MANAGER', 'ADMIN')
   findOne(
     @Param('id', ParseIntPipe) id: number,
   ) {
@@ -42,6 +56,7 @@ export class ResidentsController {
 
   // Register a new resident
   @Post()
+  @Roles('ESTATE_MANAGER', 'ADMIN')
   create(
     @Body() data: CreateResidentDto,
   ) {

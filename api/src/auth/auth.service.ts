@@ -1,3 +1,4 @@
+
 import {
   Injectable,
   UnauthorizedException,
@@ -15,17 +16,14 @@ export class AuthService {
   ) {}
 
   async login(email: string, password: string) {
-    // 1. Find the user by email.
     const user = await this.prisma.user.findUnique({
       where: { email },
     });
 
-    // 2. Reject unknown email addresses.
     if (!user) {
       throw new UnauthorizedException('Invalid email or password');
     }
 
-    // 3. Compare the supplied password with the stored hash.
     const passwordMatches = await bcrypt.compare(
       password,
       user.passwordHash,
@@ -35,17 +33,14 @@ export class AuthService {
       throw new UnauthorizedException('Invalid email or password');
     }
 
-    // 4. Create the JWT payload.
     const payload = {
       sub: user.id,
       email: user.email,
       role: user.role,
     };
 
-    // 5. Sign the JWT.
     const accessToken = await this.jwtService.signAsync(payload);
 
-    // 6. Return the token and safe user information.
     return {
       accessToken,
       user: {
@@ -54,5 +49,22 @@ export class AuthService {
         role: user.role,
       },
     };
+  }
+
+  // Retrieve registered technician accounts for work assignments.
+  async findTechnicians() {
+    return this.prisma.user.findMany({
+      where: {
+        role: 'TECHNICIAN',
+      },
+      select: {
+        id: true,
+        email: true,
+        role: true,
+      },
+      orderBy: {
+        email: 'asc',
+      },
+    });
   }
 }

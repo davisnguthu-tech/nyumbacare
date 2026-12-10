@@ -1,10 +1,11 @@
 
+
 import {
+  Body,
   Controller,
   Get,
   Post,
   Patch,
-  Body,
   Param,
   ParseIntPipe,
   Req,
@@ -41,6 +42,17 @@ export class EnvironmentalReportsController {
     );
   }
 
+  // Residents retrieve only their own environmental reports
+  @Get('my-reports')
+  @Roles('RESIDENT')
+  findMyReports(
+    @Req() request: { user: { id: number } },
+  ) {
+    return this.environmentalReportsService.findMyReports(
+      request.user.id,
+    );
+  }
+
   // Managers and administrators view all reports
   @Get()
   @Roles('ESTATE_MANAGER', 'ADMIN')
@@ -48,7 +60,7 @@ export class EnvironmentalReportsController {
     return this.environmentalReportsService.findAll();
   }
 
-  // Managers and administrators view one report
+  // View one environmental report
   @Get(':id')
   @Roles('ESTATE_MANAGER', 'ADMIN')
   findOne(

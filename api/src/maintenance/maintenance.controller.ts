@@ -1,22 +1,23 @@
 
 import {
+  Body,
   Controller,
   Get,
   Post,
-  Body,
   Param,
   ParseIntPipe,
+  Patch,
   Req,
   UseGuards,
 } from '@nestjs/common';
 import { ApiBearerAuth } from '@nestjs/swagger';
 
 import { MaintenanceService } from './maintenance.service';
+import { CreateMaintenanceRequestDto } from './dto/create-maintenance-request.dto';
 
 import { JwtAuthGuard } from '../auth/jwt-auth.guard/jwt-auth.guard';
 import { RolesGuard } from '../auth/roles.guard/roles.guard';
 import { Roles } from '../auth/roles.decorator/roles.decorator';
-import { CreateMaintenanceRequestDto } from './dto/create-maintenance-request.dto';
 
 @ApiBearerAuth()
 @Controller('maintenance')
@@ -39,14 +40,25 @@ export class MaintenanceController {
     );
   }
 
-  // Estate managers and technicians view all requests
+  // Residents retrieve only their own maintenance requests
+  @Get('my-requests')
+  @Roles('RESIDENT')
+  findMyRequests(
+    @Req() request: { user: { id: number } },
+  ) {
+    return this.maintenanceService.findMyRequests(
+      request.user.id,
+    );
+  }
+
+  // Managers, administrators and technicians view all requests
   @Get()
   @Roles('ESTATE_MANAGER', 'ADMIN', 'TECHNICIAN')
   findAll() {
     return this.maintenanceService.findAll();
   }
 
-  // Estate managers and technicians view an individual request
+  // Managers, administrators and technicians view an individual request
   @Get(':id')
   @Roles('ESTATE_MANAGER', 'ADMIN', 'TECHNICIAN')
   findOne(

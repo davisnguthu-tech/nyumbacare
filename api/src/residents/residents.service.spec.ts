@@ -1,4 +1,6 @@
+
 import {
+  BadRequestException,
   ConflictException,
   NotFoundException,
 } from '@nestjs/common';
@@ -15,6 +17,7 @@ describe('ResidentsService', () => {
     resident: {
       findMany: jest.fn(),
       findUnique: jest.fn(),
+      create: jest.fn(),
     },
     user: {
       findUnique: jest.fn(),
@@ -25,7 +28,7 @@ describe('ResidentsService', () => {
   const resident = {
     id: 1,
     fullName: 'Wanjiku Kamau',
-    phone: '0712345678',
+    phone: '+254712345678',
     userId: 1,
   };
 
@@ -146,9 +149,63 @@ describe('ResidentsService', () => {
     const createData = {
       fullName: 'John Mwangi',
       email: 'JOHN.MWANGI@EXAMPLE.COM',
-      phone: '0712345678',
+      phone: '+254712345678',
       password: 'SecurePassword@2026',
     };
+
+    it('should register a resident without creating a login account', async () => {
+      const newResident = {
+        id: 2,
+        fullName: 'John Mwangi',
+        phone: '+254712345678',
+        userId: null,
+      };
+
+      mockPrisma.resident.create.mockResolvedValue(newResident);
+
+      const result = await service.create({
+        fullName: ' John Mwangi ',
+        phone: ' +254712345678 ',
+      });
+
+      expect(result).toEqual(newResident);
+
+      expect(mockPrisma.resident.create).toHaveBeenCalledWith({
+        data: {
+          fullName: 'John Mwangi',
+          phone: '+254712345678',
+        },
+      });
+
+      expect(mockPrisma.user.findUnique).not.toHaveBeenCalled();
+      expect(mockPrisma.user.create).not.toHaveBeenCalled();
+    });
+
+    it('should reject registration when only an email is provided', async () => {
+      await expect(
+        service.create({
+          fullName: 'John Mwangi',
+          phone: '+254712345678',
+          email: 'john@example.com',
+        } as any),
+      ).rejects.toThrow(BadRequestException);
+
+      expect(mockPrisma.resident.create).not.toHaveBeenCalled();
+      expect(mockPrisma.user.create).not.toHaveBeenCalled();
+    });
+
+    it('should reject registration when only a password is provided', async () => {
+      await expect(
+        service.create({
+          fullName: 'John Mwangi',
+          phone: '+254712345678',
+          password: 'SecurePassword@2026',
+        } as any),
+      ).rejects.toThrow(BadRequestException);
+
+      expect(mockPrisma.resident.create).not.toHaveBeenCalled();
+      expect(mockPrisma.user.create).not.toHaveBeenCalled();
+    });
 
     it('should reject registration when the email already exists', async () => {
       mockPrisma.user.findUnique.mockResolvedValue({
@@ -187,15 +244,23 @@ describe('ResidentsService', () => {
 
       const result = await service.create(createData as any);
 
-      expect(result.email).toBe('john.mwangi@example.com');
-      expect(result.role).toBe('RESIDENT');
-      expect(result.resident).toBeDefined();
+      const accountResult = result as {
+        email: string;
+        role: string;
+        resident: {
+          fullName: string;
+        } | null;
+      };
 
-if (!result.resident) {
-  throw new Error('Expected the resident record to be created.');
-}
+      expect(accountResult.email).toBe('john.mwangi@example.com');
+      expect(accountResult.role).toBe('RESIDENT');
+      expect(accountResult.resident).toBeDefined();
 
-expect(result.resident.fullName).toBe('John Mwangi');
+      if (!accountResult.resident) {
+        throw new Error('Expected the resident record to be created.');
+      }
+
+      expect(accountResult.resident.fullName).toBe('John Mwangi');
 
       expect(mockPrisma.user.findUnique).toHaveBeenCalledWith({
         where: {
@@ -214,7 +279,7 @@ expect(result.resident.fullName).toBe('John Mwangi');
         resident: {
           create: {
             fullName: 'John Mwangi',
-            phone: '0712345678',
+            phone: '+254712345678',
           },
         },
       });

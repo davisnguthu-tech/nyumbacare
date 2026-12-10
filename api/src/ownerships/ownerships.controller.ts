@@ -53,6 +53,19 @@ export class OwnershipsController {
     return this.ownershipsService.create(data);
   }
 
+  // Transfer a unit to a new owner
+  @Post(':id/transfer')
+  transferOwnership(
+    @Param('id', ParseIntPipe) id: number,
+    @Body()
+    data: {
+      residentId: number;
+      startDate?: string;
+    },
+  ) {
+    return this.ownershipsService.transferOwnership(id, data);
+  }
+
   // End an ownership record
   @Patch(':id/end')
   endOwnership(

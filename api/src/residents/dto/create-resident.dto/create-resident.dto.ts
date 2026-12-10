@@ -2,11 +2,16 @@
 import {
   IsEmail,
   IsNotEmpty,
+  IsOptional,
   IsString,
   MinLength,
   Matches,
 } from 'class-validator';
-import { ApiProperty } from '@nestjs/swagger';
+
+import {
+  ApiProperty,
+  ApiPropertyOptional,
+} from '@nestjs/swagger';
 
 export class CreateResidentDto {
   @ApiProperty({
@@ -27,19 +32,21 @@ export class CreateResidentDto {
   })
   phone: string;
 
-  @ApiProperty({
-    description: 'Resident email address',
+  @ApiPropertyOptional({
+    description: 'Email address, required when creating a portal account',
     example: 'brian@example.com',
   })
+  @IsOptional()
   @IsEmail()
-  email: string;
+  email?: string;
 
-  @ApiProperty({
-    description: 'Account password (minimum 8 characters)',
+  @ApiPropertyOptional({
+    description: 'Password, required when creating a portal account',
     example: 'Resident@123',
     minLength: 8,
   })
+  @IsOptional()
   @IsString()
   @MinLength(8)
-  password: string;
+  password?: string;
 }

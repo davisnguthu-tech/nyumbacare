@@ -1,3 +1,4 @@
+
 import { NavLink, Outlet, useNavigate } from 'react-router-dom';
 
 import { useAuth } from '../context/AuthContext';
@@ -11,28 +12,74 @@ function DashboardLayout() {
     navigate('/login');
   }
 
-  const navigation = [
-    { name: 'Dashboard', path: '/dashboard' },
-    { name: 'Buildings', path: '/buildings' },
-    { name: 'Residential Units', path: '/units' },
-    { name: 'Residents', path: '/residents' },
-    { name: 'Property Ownership', path: '/ownerships' },
-    { name: 'Occupancy Management', path: '/assignments' },
-    { name: 'Maintenance Management', path: '/maintenance' },
-    { name: 'Work Orders', path: '/work-orders' },
-    { name: 'Facilities Management', path: '/facilities' },
-    { name: 'Facility Bookings', path: '/bookings' },
-    { name: 'Estate Announcements', path: '/announcements' },
-    { name: 'Environmental Reports', path: '/environmental-reports' },
-    { name: 'Sustainability Reports', path: '/sustainability-reports' },
-  ];
+  const navigationByRole = {
+    RESIDENT: [
+      { name: 'Dashboard', path: '/dashboard' },
+      { name: 'Report a Maintenance Issue', path: '/maintenance' },
+      { name: 'Report an Environmental Issue', path: '/environmental-reports' },
+      { name: 'My Requests', path: '/my-requests' },
+      { name: 'Estate Facilities', path: '/facilities' },
+      { name: 'My Facility Bookings', path: '/bookings' },
+      { name: 'Estate Announcements', path: '/announcements' },
+    ],
+
+    ESTATE_MANAGER: [
+      { name: 'Dashboard', path: '/dashboard' },
+      { name: 'Buildings', path: '/buildings' },
+      { name: 'Residential Units', path: '/units' },
+      { name: 'Residents', path: '/residents' },
+      { name: 'Property Ownership', path: '/ownerships' },
+      { name: 'Occupancy Management', path: '/assignments' },
+      { name: 'Maintenance Management', path: '/maintenance' },
+      { name: 'Work Orders', path: '/work-orders' },
+      { name: 'Facilities Management', path: '/facilities' },
+      { name: 'Facility Bookings', path: '/bookings' },
+      { name: 'Estate Announcements', path: '/announcements' },
+      { name: 'Environmental Reports', path: '/environmental-reports' },
+      { name: 'Sustainability Reports', path: '/sustainability-reports' },
+    ],
+
+    TECHNICIAN: [
+      { name: 'Dashboard', path: '/dashboard' },
+      { name: 'My Work Orders', path: '/work-orders' },
+    ],
+
+    ADMIN: [
+      { name: 'Dashboard', path: '/dashboard' },
+      { name: 'Buildings', path: '/buildings' },
+      { name: 'Residential Units', path: '/units' },
+      { name: 'Residents', path: '/residents' },
+      { name: 'Property Ownership', path: '/ownerships' },
+      { name: 'Occupancy Management', path: '/assignments' },
+      { name: 'Maintenance Management', path: '/maintenance' },
+      { name: 'Work Orders', path: '/work-orders' },
+      { name: 'Facilities Management', path: '/facilities' },
+      { name: 'Facility Bookings', path: '/bookings' },
+      { name: 'Estate Announcements', path: '/announcements' },
+      { name: 'Environmental Reports', path: '/environmental-reports' },
+      { name: 'Sustainability Reports', path: '/sustainability-reports' },
+    ],
+  };
+
+  const navigation = navigationByRole[user?.role] || [];
+
+  const roleTitles = {
+    RESIDENT: 'Resident Portal',
+    ESTATE_MANAGER: 'Estate Management Portal',
+    TECHNICIAN: 'Technician Portal',
+    ADMIN: 'Administrator Portal',
+  };
+
+  const portalTitle = roleTitles[user?.role] || 'NyumbaCare Portal';
 
   return (
     <div className="flex min-h-screen bg-slate-100">
       <aside className="hidden w-64 flex-col bg-slate-900 text-white md:flex">
         <div className="border-b border-slate-700 px-6 py-6">
           <h1 className="text-2xl font-bold text-white">NyumbaCare</h1>
-          <p className="mt-1 text-xs text-slate-400">Estate Management System</p>
+          <p className="mt-1 text-xs text-slate-400">
+            Affordable Housing Estate Management
+          </p>
         </div>
 
         <nav className="flex-1 space-y-2 overflow-y-auto px-4 py-6">
@@ -71,15 +118,20 @@ function DashboardLayout() {
         <header className="flex items-center justify-between bg-white px-6 py-4 shadow-sm md:px-8">
           <div>
             <h2 className="text-lg font-semibold text-slate-800">
-              Estate Management
+              {portalTitle}
             </h2>
             <p className="text-xs text-slate-500">
-              Mwangaza Court · Embakasi, Nairobi
+              Mwangaza Court - Embakasi, Nairobi
             </p>
           </div>
 
           <div className="text-right md:hidden">
-            <p className="text-sm font-semibold text-slate-800">{user?.email}</p>
+            <p className="text-sm font-semibold text-slate-800">
+              {user?.email}
+            </p>
+            <p className="text-xs text-slate-500">
+              {user?.role?.replaceAll('_', ' ')}
+            </p>
             <button
               onClick={handleLogout}
               className="mt-1 text-xs font-semibold text-red-600"

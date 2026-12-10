@@ -27,11 +27,7 @@ function ResidentsPage() {
   }, []);
 
   if (loading) {
-    return (
-      <p className="text-slate-600">
-        Loading residents...
-      </p>
-    );
+    return <p className="text-slate-600">Loading residents...</p>;
   }
 
   if (error) {
@@ -72,53 +68,91 @@ function ResidentsPage() {
             <table className="w-full text-left text-sm">
               <thead className="bg-slate-50 text-slate-600">
                 <tr>
-                  <th className="px-5 py-4 font-semibold">
-                    Resident
-                  </th>
-                  <th className="px-5 py-4 font-semibold">
-                    Email
-                  </th>
-                  <th className="px-5 py-4 font-semibold">
-                    Phone
-                  </th>
-                  <th className="px-5 py-4 font-semibold">
-                    Ownership
-                  </th>
-                  <th className="px-5 py-4 font-semibold">
-                    Occupancy
-                  </th>
+                  <th className="px-5 py-4 font-semibold">Resident</th>
+                  <th className="px-5 py-4 font-semibold">Email</th>
+                  <th className="px-5 py-4 font-semibold">Phone</th>
+                  <th className="px-5 py-4 font-semibold">Ownership</th>
+                  <th className="px-5 py-4 font-semibold">Occupancy</th>
+                  <th className="px-5 py-4 font-semibold">Unit Details</th>
                 </tr>
               </thead>
 
               <tbody className="divide-y divide-slate-100">
-                {residents.map((resident) => (
-                  <tr
-                    key={resident.id}
-                    className="hover:bg-slate-50"
-                  >
-                    <td className="px-5 py-4 font-semibold text-slate-800">
-                      {resident.fullName}
-                    </td>
+                {residents.map((resident) => {
+                  const activeAssignments =
+                    resident.unitAssignments?.filter(
+                      (assignment) => !assignment.endDate,
+                    ) || [];
 
-                    <td className="px-5 py-4 text-slate-600">
-                      {resident.user?.email || '—'}
-                    </td>
+                  const ownerships = resident.unitOwnerships || [];
 
-                    <td className="px-5 py-4 text-slate-600">
-                      {resident.phone || '—'}
-                    </td>
+                  return (
+                    <tr
+                      key={resident.id}
+                      className="hover:bg-slate-50"
+                    >
+                      <td className="px-5 py-4 font-semibold text-slate-800">
+                        {resident.fullName}
+                      </td>
 
-                    <td className="px-5 py-4 text-slate-600">
-                      {resident.unitOwnerships?.length || 0} record(s)
-                    </td>
+                      <td className="px-5 py-4 text-slate-600">
+                        {resident.user?.email || '—'}
+                      </td>
 
-                    <td className="px-5 py-4 text-slate-600">
-                      {resident.unitAssignments?.filter(
-                        (assignment) => !assignment.endDate,
-                      ).length || 0} active
-                    </td>
-                  </tr>
-                ))}
+                      <td className="px-5 py-4 text-slate-600">
+                        {resident.phone || '—'}
+                      </td>
+
+                      <td className="px-5 py-4 text-slate-600">
+                        {ownerships.length} record(s)
+                      </td>
+
+                      <td className="px-5 py-4 text-slate-600">
+                        {activeAssignments.length} active
+                      </td>
+
+                      <td className="px-5 py-4">
+                        {activeAssignments.length > 0 ? (
+                          <div className="space-y-3">
+                            {activeAssignments.map((assignment) => (
+                              <div key={assignment.id}>
+                                <p className="font-semibold text-slate-800">
+                                  {assignment.unit?.unitNumber || 'Unit unavailable'}
+                                </p>
+                                <p className="text-xs text-slate-500">
+                                  {assignment.unit?.building?.name || 'Building unavailable'}
+                                </p>
+                                <p className="text-xs font-medium text-blue-700">
+                                  {assignment.occupancyType}
+                                </p>
+                              </div>
+                            ))}
+                          </div>
+                        ) : ownerships.length > 0 ? (
+                          <div className="space-y-3">
+                            {ownerships.map((ownership) => (
+                              <div key={ownership.id}>
+                                <p className="font-semibold text-slate-800">
+                                  {ownership.unit?.unitNumber || 'Unit unavailable'}
+                                </p>
+                                <p className="text-xs text-slate-500">
+                                  {ownership.unit?.building?.name || 'Building unavailable'}
+                                </p>
+                                <p className="text-xs font-medium text-amber-700">
+                                  OWNER – NOT OCCUPYING
+                                </p>
+                              </div>
+                            ))}
+                          </div>
+                        ) : (
+                          <span className="text-slate-400">
+                            No unit registered
+                          </span>
+                        )}
+                      </td>
+                    </tr>
+                  );
+                })}
               </tbody>
             </table>
           </div>

@@ -1,3 +1,4 @@
+
 import { UnauthorizedException } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import * as bcrypt from 'bcryptjs';
@@ -11,6 +12,7 @@ describe('AuthService', () => {
   const mockPrisma = {
     user: {
       findUnique: jest.fn(),
+      findMany: jest.fn(),
     },
   };
 
@@ -39,7 +41,6 @@ describe('AuthService', () => {
   describe('login', () => {
     it('should successfully log in with valid credentials', async () => {
       mockPrisma.user.findUnique.mockResolvedValue(mockUser);
-
       mockJwtService.signAsync.mockResolvedValue('test-access-token');
 
       const result = await authService.login(
@@ -99,6 +100,47 @@ describe('AuthService', () => {
       );
 
       expect(mockJwtService.signAsync).not.toHaveBeenCalled();
+    });
+  });
+
+  describe('findTechnicians', () => {
+    it('should return only technician account details', async () => {
+      const technicians = [
+        {
+          id: 8,
+          email: 'technician@mwangazacourt.test',
+          role: 'TECHNICIAN',
+        },
+      ];
+
+      mockPrisma.user.findMany.mockResolvedValue(technicians);
+
+      const result = await authService.findTechnicians();
+
+      expect(mockPrisma.user.findMany).toHaveBeenCalledWith({
+        where: {
+          role: 'TECHNICIAN',
+        },
+        select: {
+          id: true,
+          email: true,
+          role: true,
+        },
+        orderBy: {
+          email: 'asc',
+        },
+      });
+
+      expect(result).toEqual(technicians);
+      expect(result[0]).not.toHaveProperty('passwordHash');
+    });
+
+    it('should return an empty list when no technicians exist', async () => {
+      mockPrisma.user.findMany.mockResolvedValue([]);
+
+      await expect(
+        authService.findTechnicians(),
+      ).resolves.toEqual([]);
     });
   });
 });

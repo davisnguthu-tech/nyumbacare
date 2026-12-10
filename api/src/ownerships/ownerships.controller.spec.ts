@@ -1,3 +1,4 @@
+
 import { Test, TestingModule } from '@nestjs/testing';
 
 import { OwnershipsController } from './ownerships.controller';
@@ -11,6 +12,7 @@ describe('OwnershipsController', () => {
     findAll: jest.fn(),
     findByUnit: jest.fn(),
     create: jest.fn(),
+    transferOwnership: jest.fn(),
     endOwnership: jest.fn(),
   };
 
@@ -47,13 +49,9 @@ describe('OwnershipsController', () => {
         { id: 2, residentId: 2, unitId: 2 },
       ];
 
-      mockOwnershipsService.findAll.mockResolvedValue(
-        expectedResult,
-      );
+      mockOwnershipsService.findAll.mockResolvedValue(expectedResult);
 
-      await expect(controller.findAll()).resolves.toEqual(
-        expectedResult,
-      );
+      await expect(controller.findAll()).resolves.toEqual(expectedResult);
 
       expect(service.findAll).toHaveBeenCalled();
     });
@@ -65,9 +63,7 @@ describe('OwnershipsController', () => {
         { id: 1, residentId: 1, unitId: 3 },
       ];
 
-      mockOwnershipsService.findByUnit.mockResolvedValue(
-        expectedResult,
-      );
+      mockOwnershipsService.findByUnit.mockResolvedValue(expectedResult);
 
       await expect(
         controller.findByUnit(3),
@@ -90,15 +86,38 @@ describe('OwnershipsController', () => {
         ...data,
       };
 
-      mockOwnershipsService.create.mockResolvedValue(
-        expectedResult,
-      );
+      mockOwnershipsService.create.mockResolvedValue(expectedResult);
 
       await expect(
         controller.create(data),
       ).resolves.toEqual(expectedResult);
 
       expect(service.create).toHaveBeenCalledWith(data);
+    });
+  });
+
+  describe('transferOwnership', () => {
+    it('should transfer a unit to a new owner', async () => {
+      const data = {
+        residentId: 6,
+        startDate: '2026-12-09',
+      };
+
+      const expectedResult = {
+        id: 7,
+        residentId: 6,
+        unitId: 3,
+      };
+
+      mockOwnershipsService.transferOwnership.mockResolvedValue(
+        expectedResult,
+      );
+
+      await expect(
+        controller.transferOwnership(5, data),
+      ).resolves.toEqual(expectedResult);
+
+      expect(service.transferOwnership).toHaveBeenCalledWith(5, data);
     });
   });
 
@@ -109,9 +128,7 @@ describe('OwnershipsController', () => {
         endDate: new Date('2026-12-06'),
       };
 
-      mockOwnershipsService.endOwnership.mockResolvedValue(
-        expectedResult,
-      );
+      mockOwnershipsService.endOwnership.mockResolvedValue(expectedResult);
 
       await expect(
         controller.endOwnership(5),

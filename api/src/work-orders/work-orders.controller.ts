@@ -35,18 +35,31 @@ export class WorkOrdersController {
     return this.workOrdersService.assign(data);
   }
 
-  // View all work orders
+  // Managers and admins view all work orders.
+  // Technicians view only their assigned work orders.
   @Get()
   @Roles('ESTATE_MANAGER', 'ADMIN', 'TECHNICIAN')
-  findAll() {
-    return this.workOrdersService.findAll();
+  findAll(
+    @Req() request: { user: { id: number; role: string } },
+  ) {
+    return this.workOrdersService.findAll(
+      request.user.id,
+      request.user.role,
+    );
   }
 
-  // View one work order
+  // View one work order with technician ownership checks.
   @Get(':id')
   @Roles('ESTATE_MANAGER', 'ADMIN', 'TECHNICIAN')
-  findOne(@Param('id', ParseIntPipe) id: number) {
-    return this.workOrdersService.findOne(id);
+  findOne(
+    @Param('id', ParseIntPipe) id: number,
+    @Req() request: { user: { id: number; role: string } },
+  ) {
+    return this.workOrdersService.findOne(
+      id,
+      request.user.id,
+      request.user.role,
+    );
   }
 
   // Start a work order

@@ -8,6 +8,7 @@ describe('AuthController', () => {
 
   const mockAuthService = {
     login: jest.fn(),
+    findTechnicians: jest.fn(),
   };
 
   beforeEach(async () => {
@@ -33,7 +34,7 @@ describe('AuthController', () => {
   describe('login', () => {
     it('should call AuthService.login with email and password', async () => {
       const result = {
-        access_token: 'test-token',
+        accessToken: 'test-token',
         user: {
           id: 1,
           email: 'resident@example.com',
@@ -63,6 +64,26 @@ describe('AuthController', () => {
       };
 
       expect(controller.getProfile({ user })).toEqual(user);
+    });
+  });
+
+  describe('findTechnicians', () => {
+    it('should return technicians from AuthService', async () => {
+      const technicians = [
+        {
+          id: 8,
+          email: 'technician@mwangazacourt.test',
+          role: 'TECHNICIAN',
+        },
+      ];
+
+      mockAuthService.findTechnicians.mockResolvedValue(technicians);
+
+      await expect(
+        controller.findTechnicians(),
+      ).resolves.toEqual(technicians);
+
+      expect(mockAuthService.findTechnicians).toHaveBeenCalled();
     });
   });
 
