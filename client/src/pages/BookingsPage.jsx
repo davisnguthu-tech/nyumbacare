@@ -41,7 +41,10 @@ function formatTime(value) {
 
 function BookingsPage() {
   const { user } = useAuth();
+
   const isResident = user?.role === 'RESIDENT';
+  const canReview =
+    user?.role === 'ESTATE_MANAGER' || user?.role === 'ADMIN';
 
   const [bookings, setBookings] = useState([]);
   const [facilities, setFacilities] = useState([]);
@@ -50,6 +53,7 @@ function BookingsPage() {
   const [success, setSuccess] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [cancellingId, setCancellingId] = useState(null);
+  const [reviewingId, setReviewingId] = useState(null);
 
   const [form, setForm] = useState({
     facilityId: '',
@@ -85,7 +89,7 @@ function BookingsPage() {
       } catch (err) {
         setError(
           err.response?.data?.message ||
-          'Unable to load facility bookings.',
+            'Unable to load facility bookings.',
         );
       } finally {
         setLoading(false);
@@ -180,7 +184,7 @@ function BookingsPage() {
     } catch (err) {
       setError(
         err.response?.data?.message ||
-        'Unable to submit your booking request.',
+          'Unable to submit your booking request.',
       );
     } finally {
       setSubmitting(false);
@@ -208,10 +212,46 @@ function BookingsPage() {
     } catch (err) {
       setError(
         err.response?.data?.message ||
-        'Unable to cancel this booking.',
+          'Unable to cancel this booking.',
       );
     } finally {
       setCancellingId(null);
+    }
+  }
+
+  async function handleReview(bookingId, status) {
+    const action = status === 'APPROVED' ? 'approve' : 'reject';
+
+    const confirmed = window.confirm(
+      `Are you sure you want to ${action} this booking?`,
+    );
+
+    if (!confirmed) return;
+
+    setError('');
+    setSuccess('');
+
+    try {
+      setReviewingId(bookingId);
+
+      await api.patch(`/bookings/${bookingId}/review`, {
+        status,
+      });
+
+      setSuccess(
+        status === 'APPROVED'
+          ? 'Booking approved successfully.'
+          : 'Booking rejected successfully.',
+      );
+
+      await loadBookings();
+    } catch (err) {
+      setError(
+        err.response?.data?.message ||
+          `Unable to ${action} this booking.`,
+      );
+    } finally {
+      setReviewingId(null);
     }
   }
 
@@ -441,10 +481,7 @@ function BookingsPage() {
         ) : isResident ? (
           <div className="divide-y divide-slate-100">
             {bookings.map((booking) => (
-              <div
-                key={booking.id}
-                className="space-y-3 p-5"
-              >
+              <div key={booking.id} className="space-y-3 p-5">
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div>
                     <h3 className="font-semibold text-slate-800">
@@ -521,6 +558,9 @@ function BookingsPage() {
                   <th className="px-6 py-3">Attendees</th>
                   <th className="px-6 py-3">Purpose</th>
                   <th className="px-6 py-3">Status</th>
+                  {canReview && (
+                    <th className="px-6 py-3">Actions</th>
+                  )}
                 </tr>
               </thead>
 
@@ -562,6 +602,44 @@ function BookingsPage() {
                         {booking.status}
                       </span>
                     </td>
+
+                    {canReview && (
+                      <td className="px-6 py-4">
+                        {booking.status === 'PENDING' ? (
+                          <div className="flex flex-wrap gap-2">
+                            <button
+                              type="button"
+                              onClick={() =>
+                                handleReview(booking.id, 'APPROVED')
+                              }
+                              disabled={reviewingId !== null}
+                              className="rounded-lg bg-green-600 px-3 py-2 text-xs font-semibold text-white hover:bg-green-700 disabled:cursor-not-allowed disabled:opacity-60"
+                            >
+                              {reviewingId === booking.id
+                                ? 'Processing...'
+                                : 'Approve'}
+                            </button>
+
+                            <button
+                              type="button"
+                              onClick={() =>
+                                handleReview(booking.id, 'REJECTED')
+                              }
+                              disabled={reviewingId !== null}
+                              className="rounded-lg bg-red-600 px-3 py-2 text-xs font-semibold text-white hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-60"
+                            >
+                              {reviewingId === booking.id
+                                ? 'Processing...'
+                                : 'Reject'}
+                            </button>
+                          </div>
+                        ) : (
+                          <span className="text-xs text-slate-400">
+                            No action required
+                          </span>
+                        )}
+                      </td>
+                    )}
                   </tr>
                 ))}
               </tbody>
