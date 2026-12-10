@@ -1,3 +1,4 @@
+
 import {
   createContext,
   useContext,
@@ -40,7 +41,12 @@ export function AuthProvider({ children }) {
 
       const { accessToken, user: loggedInUser } = response.data;
 
+      // Save the token immediately.
       localStorage.setItem('nyumbacare_token', accessToken);
+
+      // Update Axios immediately before navigating to the dashboard.
+      api.defaults.headers.common.Authorization = `Bearer ${accessToken}`;
+
       localStorage.setItem(
         'nyumbacare_user',
         JSON.stringify(loggedInUser),
@@ -58,6 +64,9 @@ export function AuthProvider({ children }) {
   function logout() {
     localStorage.removeItem('nyumbacare_token');
     localStorage.removeItem('nyumbacare_user');
+
+    // Remove the token immediately.
+    delete api.defaults.headers.common.Authorization;
 
     setToken(null);
     setUser(null);
