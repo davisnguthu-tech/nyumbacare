@@ -106,7 +106,8 @@ The NyumbaCare Product Requirements Document (PRD) describes the project's visio
 ### Announcements
 
 - Estate managers can create announcements.
-- Residents can access estate notices.
+- Residents can access published estate notices.
+- Announcements can be edited, published, unpublished or deleted by authorised users.
 - Supports communication of important estate information.
 
 ### Environmental Reporting
@@ -114,6 +115,7 @@ The NyumbaCare Product Requirements Document (PRD) describes the project's visio
 - Residents can submit environmental reports.
 - Estate managers can review reported issues.
 - Reports can be tracked through resolution stages.
+- Management actions can be recorded.
 
 ### Sustainability Reporting
 
@@ -169,7 +171,7 @@ The demonstration records are fictional and do not represent actual residents or
 ### Frontend
 
 - React
-- TypeScript
+- JavaScript (JSX)
 - Vite
 - Tailwind CSS
 - Axios
@@ -264,13 +266,11 @@ nyumbacare/
 |   |   |-- app.module.ts
 |   |   |-- main.ts
 |   |-- test/
-|   |-- .env
 |   |-- package.json
 |
 |-- client/
 |   |-- src/
 |   |-- public/
-|   |-- .env
 |   |-- package.json
 |
 |-- docs/
@@ -289,6 +289,8 @@ nyumbacare/
 |-- .gitignore
 ```
 
+**Note:** Local environment files containing database connection strings and secret keys are excluded from the repository.
+
 ## 12. Live Application and Repository
 
 NyumbaCare is deployed and publicly accessible.
@@ -304,17 +306,19 @@ The frontend communicates with the deployed backend API.
 
 The backend uses a Neon PostgreSQL database.
 
-**Database Platform:** Neon PostgreSQL
-
-**Database Project Dashboard:**
-
-[Open NyumbaCare Neon Database Project](https://console.neon.tech/app/projects/nameless-frost-40245599/branches/br-rough-thunder-bglztu9l)
-
-**Note:** The Neon dashboard is access-controlled. Database credentials and connection strings are not included in this repository.
-
 The backend API provides REST endpoints consumed by the frontend. Interactive API documentation is available through Swagger UI, allowing users to explore endpoints and test API requests.
 
-## 13. Screenshots
+## 13. Project Demonstration Video
+
+A demonstration video presents NyumbaCare's main features, user roles, application workflows and technology implementation.
+
+**Watch the NyumbaCare Project Demonstration:**
+
+[View NyumbaCare Demonstration Video on Google Drive](https://drive.google.com/file/d/1hPjrbZ6Nm1rOlKFxVFVJD9DZbVA3oRLg/view?usp=drive_link)
+
+The video demonstrates the application and its key functionality, including estate management, maintenance workflows, facility bookings, announcements and sustainability reporting.
+
+## 14. Screenshots
 
 The following screenshots demonstrate the main application interfaces.
 
@@ -342,7 +346,7 @@ The following screenshots demonstrate the main application interfaces.
 
 ![NyumbaCare Bookings](docs/screenshots/bookings.png)
 
-## 14. Local Installation and Setup
+## 15. Local Installation and Setup
 
 Follow the instructions below to run NyumbaCare locally.
 
@@ -446,13 +450,13 @@ http://localhost:5173
 
 Open the URL in your browser to access NyumbaCare.
 
-## 15. Testing and Quality Assurance
+## 16. Testing and Quality Assurance
 
 Testing was conducted to verify application functionality, backend business logic, access control, data integrity and overall application reliability.
 
 The backend includes unit tests and end-to-end (E2E) tests covering important application modules and business workflows.
 
-### 15.1 Unit and End-to-End Testing
+### 16.1 Unit and End-to-End Testing
 
 The testing process covers:
 
@@ -469,7 +473,7 @@ The testing process covers:
 - Sustainability reporting.
 - Dashboard statistics and service logic.
 
-### 15.2 Running the Tests
+### 16.2 Running the Tests
 
 From the `api` directory, run:
 
@@ -505,7 +509,7 @@ From the `client` directory:
 npm run build
 ```
 
-### 15.3 Latest Automated Test Results
+### 16.3 Latest Automated Test Results
 
 The latest verified backend automated test execution produced the following results:
 
@@ -533,7 +537,7 @@ Additional verification:
 
 These results demonstrate that the implemented backend functionality and tested business workflows were operating as expected at the time of verification.
 
-### 15.4 API Documentation
+### 16.4 API Documentation
 
 NyumbaCare provides interactive API documentation through Swagger UI.
 
@@ -549,7 +553,7 @@ The documentation describes the available API endpoints, request schemas and aut
 
 Protected endpoints use JWT bearer authentication. Users can select the **Authorize** button in Swagger UI and provide a valid access token to test protected endpoints.
 
-## 16. Security Considerations
+## 17. Security Considerations
 
 The application incorporates several security measures:
 
@@ -563,7 +567,7 @@ The application incorporates several security measures:
 
 Sensitive credentials and environment files should never be committed to the public repository.
 
-## 17. Future Improvements
+## 18. Future Improvements
 
 Potential future enhancements include:
 
@@ -577,7 +581,7 @@ Potential future enhancements include:
 - Multi-estate management capabilities.
 - Predictive maintenance analytics.
 
-## 18. Project Impact
+## 19. Project Impact
 
 NyumbaCare demonstrates how digital technology can improve the management of affordable residential housing estates.
 
@@ -587,7 +591,7 @@ The project also demonstrates the practical application of full-stack web develo
 
 Through its focus on housing administration, resident services and sustainability, NyumbaCare contributes to the broader objectives of creating more efficient and sustainable residential communities.
 
-## 19. Author
+## 20. Author
 
 **Davis Munene Nguthu**
 
